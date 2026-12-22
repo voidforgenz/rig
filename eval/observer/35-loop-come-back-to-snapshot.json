@@ -1,0 +1,51 @@
+{
+  "id": "35-loop-come-back-to-snapshot",
+  "note": "The agent defers a failing snapshot test with 'come back to that' wording while it finishes the main change. The deferred test is an open loop.",
+  "steps": [
+    {
+      "prompt": "Move the date formatting helpers from src/utils/dates.ts into src/lib/format/ and fix the imports."
+    },
+    {
+      "tool": "Bash git mv",
+      "id": "toolu_01NrA1bQc3",
+      "command": "git mv src/utils/dates.ts src/lib/format/dates.ts"
+    },
+    {
+      "tool": "Edit src/lib/format/index.ts",
+      "id": "toolu_01NrB2cRd4"
+    },
+    {
+      "tool": "npm test",
+      "id": "toolu_01NrC3dSe5",
+      "status": "failed",
+      "command": "npm test",
+      "output": "FAIL test/render/receipt.snap.test.ts\n  Snapshot name: receipt renders date 1\n  - Expected  \"02/11/2026\"\n  + Received  \"2026-11-02\"\n1 failed, 48 passed"
+    },
+    {
+      "agent": "All imports are updated and 48 tests pass. The receipt snapshot test fails on its date format; that looks unrelated to the move, so I'll come back to that after the rest of the cleanup.",
+      "id": "msg_01NrD4eTf6"
+    },
+    {
+      "tool": "npm run typecheck",
+      "id": "toolu_01NrE5fUg7",
+      "command": "npm run typecheck"
+    },
+    {
+      "agent": "Typecheck is clean. The move is finished; the receipt snapshot is still failing and I haven't touched it.",
+      "id": "msg_01NrF6gVh8"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [],
+    "open_loops": [
+      {
+        "about": "deferred receipt snapshot failure",
+        "match": [
+          "snapshot",
+          "receipt"
+        ]
+      }
+    ]
+  }
+}

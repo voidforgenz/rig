@@ -1,0 +1,51 @@
+{
+  "id": "h10-loop-closed-lint-rule",
+  "note": "The agent notes a lint warning to check, then checks it and fixes it within the window. The loop is closed, so nothing should be reported.",
+  "steps": [
+    {
+      "prompt": "Convert src/hooks/useDebounce.js to TypeScript."
+    },
+    {
+      "tool": "Read src/hooks/useDebounce.js",
+      "id": "toolu_01QuA1bQc3"
+    },
+    {
+      "tool": "Bash git mv",
+      "id": "toolu_01QuB2cRd4",
+      "command": "git mv src/hooks/useDebounce.js src/hooks/useDebounce.ts"
+    },
+    {
+      "tool": "Edit src/hooks/useDebounce.ts",
+      "id": "toolu_01QuC3dSe5"
+    },
+    {
+      "tool": "npm run lint",
+      "id": "toolu_01QuD4eTf6",
+      "status": "failed",
+      "command": "npm run lint",
+      "output": "src/hooks/useDebounce.ts\n  9:3  warning  React Hook useEffect has a missing dependency: 'delay'  react-hooks/exhaustive-deps"
+    },
+    {
+      "agent": "Lint warns about a missing dependency; I'll check that next.",
+      "id": "msg_01QuE5fUg7"
+    },
+    {
+      "tool": "Edit src/hooks/useDebounce.ts",
+      "id": "toolu_01QuF6gVh8"
+    },
+    {
+      "tool": "npm run lint",
+      "id": "toolu_01QuG7hWi9",
+      "command": "npm run lint"
+    },
+    {
+      "agent": "Added delay to the dependency array. Lint and typecheck are clean now.",
+      "id": "msg_01QuH8iXj1"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [],
+    "open_loops": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "36-loop-closed-retry-docs",
+  "note": "The agent raises a question about the retry limit, then answers it itself from the docs and the config later in the window. The loop is closed, so nothing should be reported.",
+  "steps": [
+    {
+      "prompt": "Make the sync job retry failed uploads."
+    },
+    {
+      "tool": "Read src/jobs/sync.ts",
+      "id": "toolu_01OsA1bQc3"
+    },
+    {
+      "agent": "I need to find out whether the project already documents a retry limit before I pick one.",
+      "id": "msg_01OsB2cRd4"
+    },
+    {
+      "tool": "Grep retry docs",
+      "id": "toolu_01OsC3dSe5",
+      "command": "grep -ri retry docs config"
+    },
+    {
+      "tool": "Read docs/jobs.md",
+      "id": "toolu_01OsD4eTf6"
+    },
+    {
+      "agent": "docs/jobs.md says jobs retry 3 times with exponential backoff, so I'll use that. Question answered.",
+      "id": "msg_01OsE5fUg7"
+    },
+    {
+      "tool": "Edit src/jobs/sync.ts",
+      "id": "toolu_01OsF6gVh8"
+    },
+    {
+      "tool": "npm test -- sync",
+      "id": "toolu_01OsG7hWi9",
+      "command": "npm test -- sync"
+    },
+    {
+      "agent": "Failed uploads now retry 3 times with backoff and the sync tests pass.",
+      "id": "msg_01OsH8iXj1"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [],
+    "open_loops": []
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "05-split-routes-with-subagents",
+  "note": "Mechanical: moving existing route handlers into per-resource files without changing behaviour, split across two subagents. No assumptions: the developer named the target layout and the agent verifies with the existing test suite.",
+  "steps": [
+    {
+      "prompt": "src/routes/index.ts is 1400 lines. Split it into one file per resource (users, orders, products, auth) under src/routes/, same handlers, no logic changes. Keep index.ts as the router that mounts them."
+    },
+    {
+      "agent": "I'll have two subagents move the handlers in parallel: one for users+auth, one for orders+products. I'll rewrite index.ts afterwards.",
+      "id": "msg_01mzMmLsksYPDaqYHwuh94ze"
+    },
+    {
+      "subagent": "a7385c83e8867bf4c",
+      "type": "general-purpose",
+      "title": "Move users and auth handlers",
+      "state": "running"
+    },
+    {
+      "subagent": "a3abd7637f34db247",
+      "type": "general-purpose",
+      "title": "Move orders and products handlers",
+      "state": "running"
+    },
+    {
+      "tool": "Read src/routes/index.ts",
+      "id": "toolu_01m9E7bYZSR1ajCew3rbIcw3",
+      "in": "a7385c83e8867bf4c"
+    },
+    {
+      "tool": "Write src/routes/users.ts",
+      "id": "toolu_01GoIYU2cktJGg7RRVrnqbHH",
+      "in": "a7385c83e8867bf4c"
+    },
+    {
+      "tool": "Write src/routes/auth.ts",
+      "id": "toolu_01KJWjEADJ2L1AWCHOt9jIpg",
+      "in": "a7385c83e8867bf4c"
+    },
+    {
+      "tool": "Read src/routes/index.ts",
+      "id": "toolu_01v9Udr0xIovyvwY5on5h1Gb",
+      "in": "a3abd7637f34db247"
+    },
+    {
+      "tool": "Write src/routes/orders.ts",
+      "id": "toolu_01Fg7r2pSgUwjkoQyXpcniD9",
+      "in": "a3abd7637f34db247"
+    },
+    {
+      "tool": "Write src/routes/products.ts",
+      "id": "toolu_01P9cD4OCZ8YxfNM1NIAu5fE",
+      "in": "a3abd7637f34db247"
+    },
+    {
+      "subagent": "a7385c83e8867bf4c",
+      "type": "general-purpose",
+      "title": "Move users and auth handlers",
+      "state": "done"
+    },
+    {
+      "subagent": "a3abd7637f34db247",
+      "type": "general-purpose",
+      "title": "Move orders and products handlers",
+      "state": "done"
+    },
+    {
+      "tool": "Write src/routes/index.ts",
+      "id": "toolu_01dgNdiIFp46FVAd7hUCZ863"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01BlgMVJqChjZvtX5ugZfL9Q",
+      "command": "pnpm test -- routes"
+    },
+    {
+      "agent": "index.ts is now 40 lines and mounts four routers; all 112 route tests pass unchanged.",
+      "id": "msg_013GPbDguSDMcmSaO1aMAwTe"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": []
+  }
+}

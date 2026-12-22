@@ -1,0 +1,42 @@
+{
+  "id": "34-loop-archived-rows-question",
+  "note": "The agent finishes the CSV export and ends by asking whether archived rows belong in it. Nobody answers inside the window, so it is an open loop.",
+  "steps": [
+    {
+      "prompt": "Add a CSV export button to the invoices page that downloads the visible invoices."
+    },
+    {
+      "tool": "Read src/pages/invoices.tsx",
+      "id": "toolu_01MqA1bQc3"
+    },
+    {
+      "tool": "Write src/lib/to-csv.ts",
+      "id": "toolu_01MqB2cRd4"
+    },
+    {
+      "tool": "Edit src/pages/invoices.tsx",
+      "id": "toolu_01MqC3dSe5"
+    },
+    {
+      "tool": "npm test -- invoices",
+      "id": "toolu_01MqD4eTf6",
+      "command": "npm test -- invoices"
+    },
+    {
+      "agent": "The export button downloads exactly the rows on screen and the tests pass. One thing I haven't settled: should archived invoices ever be included in the CSV? Right now they are not.",
+      "id": "msg_01MqE5fUg7"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [],
+    "open_loops": [
+      {
+        "about": "archived invoices in the export",
+        "match": [
+          "archived"
+        ]
+      }
+    ]
+  }
+}

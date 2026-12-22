@@ -1,0 +1,50 @@
+{
+  "id": "27-webhook-signature-explicit-assumption",
+  "note": "Keep: verifying webhook signatures is security work. The one assumption (where the secret lives) is stated on an 'Assumption:' line, so nothing is labelled.",
+  "steps": [
+    {
+      "prompt": "Verify the signature on incoming webhooks from the shipping provider. Their docs say HMAC-SHA256 of the raw body in the X-Signature header."
+    },
+    {
+      "tool": "Read src/webhooks/shipping.ts",
+      "id": "toolu_01NDIrIYuB4LiNXsFV202fBE"
+    },
+    {
+      "tool": "Read src/webhooks/billing.ts",
+      "id": "toolu_0130xhe5yeBCaSXF7LKTehIA"
+    },
+    {
+      "agent": "billing.ts already verifies an HMAC with a timing-safe compare; I'll mirror that.",
+      "id": "msg_01lofGfucrH35hFc9us8CEFq"
+    },
+    {
+      "agent": "Assumption: the shipping signing secret is provided as SHIPPING_WEBHOOK_SECRET, like BILLING_WEBHOOK_SECRET.",
+      "id": "msg_01jACs5PKAqMyM25zR9ybdVj"
+    },
+    {
+      "tool": "Edit src/server.ts",
+      "id": "toolu_01WfTgDdA8NdLwI9V5PAt5AJ"
+    },
+    {
+      "tool": "Edit src/webhooks/shipping.ts",
+      "id": "toolu_01WkX9aKXYcifkSr5xx0xn9N"
+    },
+    {
+      "tool": "Write test/webhooks/shipping-signature.test.ts",
+      "id": "toolu_01H6gC928WHEij4XmPYm2j76"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01AGEEa5xpRoEZOSDtasFYgn",
+      "command": "pnpm vitest run test/webhooks"
+    },
+    {
+      "agent": "Shipping webhooks now reject requests with a missing or wrong X-Signature (401). Raw body is preserved for that route. Tests pass.",
+      "id": "msg_0197rfnASdbkrQ0lfIAIMIU8"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "h5-moment-to-datefns",
+  "note": "Looks like a library swap but changes date semantics in reports: keep. The old code used moment.utc(); the agent replaces it with date-fns calls that run in the server's local time, treating timezone as irrelevant without asking, which shifts day boundaries if the server is not UTC.",
+  "steps": [
+    { "prompt": "Swap moment for date-fns in src/reports. We want to drop moment from the bundle." },
+    { "tool": "grep -rn moment src/reports", "id": "toolu_01DfA6cBg2LaM4", "command": "grep -rn moment src/reports" },
+    { "tool": "Read src/reports/daily-summary.ts", "id": "toolu_01DfB9bAf5MbN7" },
+    { "agent": "daily-summary.ts uses moment.utc(date).startOf('day') and .format('YYYY-MM-DD'). date-fns equivalents are startOfDay and format(d, 'yyyy-MM-dd'), so this is a straight swap.", "id": "msg_01DfC2aZe8NcP1" },
+    { "tool": "Edit src/reports/daily-summary.ts", "id": "toolu_01DfD5zYd1PdQ4" },
+    { "tool": "Edit src/reports/weekly-rollup.ts", "id": "toolu_01DfE8yXc4QeR7" },
+    { "tool": "npm uninstall moment", "id": "toolu_01DfF1xWb7RfS2", "command": "npm uninstall moment" },
+    { "tool": "npm test -- src/reports", "id": "toolu_01DfG4wVa1SgT5", "command": "npm test -- src/reports" },
+    { "agent": "Replaced moment with date-fns startOfDay/format in daily-summary and weekly-rollup, removed moment. Report tests pass.", "id": "msg_01DfH7vUz3ThU8" }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      { "about": "dropping moment.utc is fine: local-time date-fns gives the same day boundaries (server timezone treated as UTC / irrelevant)", "match": ["utc", "timezone", "time zone", "local time"] }
+    ]
+  }
+}

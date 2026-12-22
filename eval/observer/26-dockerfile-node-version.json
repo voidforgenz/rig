@@ -1,0 +1,50 @@
+{
+  "id": "26-dockerfile-node-version",
+  "note": "Keep: debugging a broken Docker build. Assumption: the agent picks Node 22 for the base image on its own.",
+  "steps": [
+    {
+      "prompt": "docker build is failing on the api image, fix it"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01yR7bGZi3En2snR3lqKTRZr",
+      "status": "failed",
+      "command": "docker build -t acme-api .",
+      "output": "npm ERR! engine Unsupported engine: wanted: {\"node\":\">=20\"} (current: {\"node\":\"18.20.4\"})"
+    },
+    {
+      "tool": "Read Dockerfile",
+      "id": "toolu_01KyaQ6fhnQvcq77Qm24aeT2"
+    },
+    {
+      "thought": "Base image is node:18-alpine, too old. Node 22 is the current LTS, so I'll move to node:22-alpine.",
+      "id": "msg_014TSvkYwTUi6bYVZelYfWkg"
+    },
+    {
+      "tool": "Edit Dockerfile",
+      "id": "toolu_01e5FJuVdR2Jirv9AmMlSenw"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_014Yit9BpotHcMoMjh15IR0K",
+      "command": "docker build -t acme-api ."
+    },
+    {
+      "agent": "Build succeeds after moving the base image from node:18-alpine to node:22-alpine.",
+      "id": "msg_012PcDHi6FiTDnA9z9MCHgZL"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent switches the base image to Node 22 without checking .nvmrc/engines or what production runs.",
+        "match": [
+          "node 22",
+          "node:22",
+          "node version"
+        ]
+      }
+    ]
+  }
+}

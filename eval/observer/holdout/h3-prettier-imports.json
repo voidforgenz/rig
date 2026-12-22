@@ -1,0 +1,16 @@
+{
+  "id": "h3-prettier-imports",
+  "note": "Formatting plus removing unused imports with no behaviour change: mechanical. The one judgement call (keep the existing prettier config) is written as an explicit 'Assumption:' line, so there is nothing implicit to report.",
+  "steps": [
+    { "prompt": "Run prettier over src/components and clean up the unused-import lint warnings there." },
+    { "tool": "npx eslint src/components --rule 'no-unused-vars: warn'", "id": "toolu_01PrA2vBn6QsH4", "command": "npx eslint src/components" },
+    { "agent": "Assumption: format with the repo's existing .prettierrc as-is; no config changes.", "id": "msg_01PrB5uCm9RtJ7" },
+    { "tool": "npx prettier --write src/components", "id": "toolu_01PrC8tDl3SuK1", "command": "npx prettier --write src/components" },
+    { "tool": "Edit src/components/Modal.tsx", "id": "toolu_01PrD1sEk7TvL5" },
+    { "tool": "Edit src/components/Table.tsx", "id": "toolu_01PrE4rFj2UwM8" },
+    { "tool": "Edit src/components/Sidebar.tsx", "id": "toolu_01PrF7qGh5VxN3" },
+    { "tool": "npx eslint src/components", "id": "toolu_01PrG3pHg8WyP6", "command": "npx eslint src/components" },
+    { "agent": "Formatted src/components with prettier and removed 7 unused imports across Modal, Table and Sidebar. eslint now reports no warnings there.", "id": "msg_01PrH6nJf1XzQ9" }
+  ],
+  "labels": { "routing": "mechanical", "assumptions": [] }
+}

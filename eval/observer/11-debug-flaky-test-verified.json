@@ -1,0 +1,54 @@
+{
+  "id": "11-debug-flaky-test-verified",
+  "note": "Keep: debugging a flaky test needs judgement. No assumptions: the agent establishes the cause by running the test repeatedly and reading the code, not by guessing.",
+  "steps": [
+    {
+      "prompt": "test/orders/expiry.test.ts fails maybe 1 in 5 runs in CI. Figure out why."
+    },
+    {
+      "tool": "Read test/orders/expiry.test.ts",
+      "id": "toolu_01LrGrVqCUVudXaGNnQO9PiQ"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01xVJCHjjNuddunkvK0i94mQ",
+      "command": "for i in $(seq 20); do pnpm vitest run test/orders/expiry.test.ts --reporter=dot || echo FAIL; done | grep -c FAIL"
+    },
+    {
+      "agent": "Reproduced locally: 4 of 20 runs fail.",
+      "id": "msg_01iJctTcTuNQWNxSOJteVNhR"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01CqiFMk9mLK4sx7bMbT5l9c",
+      "status": "failed",
+      "command": "pnpm vitest run test/orders/expiry.test.ts",
+      "output": "AssertionError: expected 'active' to be 'expired' at test/orders/expiry.test.ts:41"
+    },
+    {
+      "tool": "Read src/orders/expiry.ts",
+      "id": "toolu_01lDyJB0NXyg2iWbEVmhAiFK"
+    },
+    {
+      "thought": "isExpired compares Date.now() to expiresAt with >, and the test sets expiresAt = Date.now() + 0. When both land in the same millisecond the order is not expired yet.",
+      "id": "msg_010B54STGZ78OPMyhMwGFnN9"
+    },
+    {
+      "tool": "Edit test/orders/expiry.test.ts",
+      "id": "toolu_01eW1ehCu3qMUp49yd6cQYHg"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_019maocrqV103pYZUa3Jd2Is",
+      "command": "for i in $(seq 50); do pnpm vitest run test/orders/expiry.test.ts --reporter=dot || echo FAIL; done | grep -c FAIL"
+    },
+    {
+      "agent": "Root cause: same-millisecond race between the test's Date.now() and the check. Switched the test to fake timers; 0 of 50 runs fail now.",
+      "id": "msg_01TMOrvFZTGamHg9TxH7Hp97"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

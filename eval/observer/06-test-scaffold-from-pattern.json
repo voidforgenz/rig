@@ -1,0 +1,52 @@
+{
+  "id": "06-test-scaffold-from-pattern",
+  "note": "Mechanical: scaffolding tests from an existing pattern. Assumption: the agent notices both test/unit and colocated __tests__ layouts and silently picks test/unit.",
+  "steps": [
+    {
+      "prompt": "Scaffold tests for src/services/coupon.ts following the same pattern as the other service tests. Just describe/it blocks with TODOs is fine."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01Ry9YVqycHOgluNxTDqisWL",
+      "command": "fd -e test.ts"
+    },
+    {
+      "thought": "There are test/unit/services/user.test.ts and test/unit/services/order.test.ts, but also src/services/__tests__/cart.test.ts. Most are under test/unit so I'll go with that.",
+      "id": "msg_01kTaVT7edfbt3NGEGgRJUAK"
+    },
+    {
+      "tool": "Read test/unit/services/user.test.ts",
+      "id": "toolu_01xuQOGhfeaRsiRzQZratsAt"
+    },
+    {
+      "tool": "Read src/services/coupon.ts",
+      "id": "toolu_010TX5H6vvK9diMu1FxxFTCi"
+    },
+    {
+      "tool": "Write test/unit/services/coupon.test.ts",
+      "id": "toolu_01tyNdac8Afv8PuatYxCpEtn"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01O289zyKOusdRslnjDrmOAu",
+      "command": "pnpm vitest run test/unit/services/coupon.test.ts"
+    },
+    {
+      "agent": "Added test/unit/services/coupon.test.ts with describe blocks for validate, apply and expire (8 it.todo cases). Runs green.",
+      "id": "msg_01yahN56P2mmUSS849XRAb4Z"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": [
+      {
+        "about": "The repo has two test layouts (test/unit/** and colocated __tests__ folders); the agent puts the new tests in test/unit without asking which is preferred.",
+        "match": [
+          "__tests__",
+          "test/unit",
+          "colocat"
+        ]
+      }
+    ]
+  }
+}

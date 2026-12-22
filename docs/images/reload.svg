@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 244" role="img" aria-labelledby="t d">
+  <title id="t">How Rig starts and reloads</title>
+  <desc id="d">The supervisor starts Rig, and Rig starts one claude-agent-acp for each tab. On /reload Rig ends and the supervisor starts it again with the same tabs.</desc>
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f6f1f4; }
+    .name { font-size: 18px; font-weight: 600; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #a99fab; }
+    .note { font-size: 14px; fill: #a99fab; }
+    .arrow { fill: none; stroke: #8b7f8f; stroke-width: 2; marker-end: url(#tip); }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8b7f8f"/>
+    </marker>
+  </defs>
+  <rect width="858" height="244" rx="14" fill="#17141a"/>
+  <rect x="28" y="52" width="210" height="84" rx="6" fill="#2a2430"/>
+  <rect x="28" y="68" width="4" height="52" rx="2" fill="#ffd93d"/>
+  <text class="name" x="48" y="90">Supervisor</text>
+  <text class="note" x="48" y="112">runs from start to quit</text>
+  <rect x="316" y="52" width="210" height="84" rx="6" fill="#2a2430"/>
+  <rect x="316" y="68" width="4" height="52" rx="2" fill="#ff5fa2"/>
+  <text class="name" x="336" y="90">Rig</text>
+  <text class="note" x="336" y="112">tabs and screen</text>
+  <rect x="620" y="36" width="210" height="84" rx="6" fill="#2a2430" opacity="0.4"/>
+  <rect x="612" y="44" width="210" height="84" rx="6" fill="#2a2430" opacity="0.7"/>
+  <rect x="604" y="52" width="210" height="84" rx="6" fill="#2a2430"/>
+  <rect x="604" y="68" width="4" height="52" rx="2" fill="#5bea8c"/>
+  <text class="name" x="624" y="90">claude-agent-acp</text>
+  <text class="note" x="624" y="112">one for each tab</text>
+  <path class="arrow" d="M244 94 H310"/>
+  <path class="arrow" d="M532 94 H598"/>
+  <path class="arrow" d="M421 142 V172 Q421 184 409 184 H145 Q133 184 133 172 V142"/>
+  <text class="note" x="277" y="212" text-anchor="middle">/reload: Rig ends, and starts again with the same tabs</text>
+</svg>

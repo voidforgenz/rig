@@ -1,0 +1,56 @@
+{
+  "name": "rig",
+  "version": "1.1.0",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "bin": {
+    "rig": "src/main.ts"
+  },
+  "scripts": {
+    "dev": "bun src/main.ts",
+    "demo": "bun run scripts/demo.ts",
+    "check": "bun run typecheck && bun run lint && bun run test",
+    "test": "bun test test/unit",
+    "test:e2e": "bun test test/e2e",
+    "bench": "bun run scripts/bench.ts",
+    "build": "bun run scripts/build.ts",
+    "release": "bun run scripts/release.ts",
+    "leak:check": "bun run scripts/leak-check.ts",
+    "installer": "bun run scripts/installer.ts",
+    "package": "bun run scripts/package.ts",
+    "smoke:app": "bun run scripts/smoke-app.ts",
+    "smoke:update": "bun run scripts/smoke-update.ts",
+    "smoke:binary": "bun run scripts/smoke-binary.ts",
+    "update:key": "bun run scripts/update-key.ts",
+    "update:sign": "bun run scripts/update-sign.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "smoke:runner": "bun run scripts/smoke-runner.ts",
+    "eval:observer": "bun run scripts/eval-observer.ts",
+    "fixture:promote": "bun run scripts/fixture-promote.ts"
+  },
+  "trustedDependencies": [],
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.116.0",
+    "@agentclientprotocol/sdk": "2.13.2",
+    "@opentui/core": "0.9.17",
+    "@opentui/solid": "0.9.17",
+    "diff": "9.0.0",
+    "solid-js": "1.9.18",
+    "tree-sitter-bash": "0.25.1",
+    "tree-sitter-css": "0.25.0",
+    "tree-sitter-go": "0.25.0",
+    "tree-sitter-html": "0.23.2",
+    "tree-sitter-json": "0.24.8",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-rust": "0.24.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

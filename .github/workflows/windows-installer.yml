@@ -1,0 +1,78 @@
+# Builds a signed x64 Windows installer, once Azure signing is set up. Until then releases carry the
+# unsigned ones that release.yml builds. Started by hand: Actions > Windows installer > Run workflow.
+#
+# A signed run needs these repository variables (none is a secret; the login is OpenID Connect):
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+#   RIG_WIN_SIGN_ENDPOINT, RIG_WIN_SIGN_ACCOUNT, RIG_WIN_SIGN_PROFILE
+# Azure trusts the main branch only, so signed runs must be started from main (docs/building.md).
+name: Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: Sign with Azure Artifact Signing (main branch only)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Signed runs start from main
+        if: inputs.signed && github.ref != 'refs/heads/main'
+        run: throw "Start a signed run from main, or untick 'signed'."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - uses: ./.github/actions/inno-setup
+
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+
+      - name: Build the unsigned installer
+        if: ${{ !inputs.signed }}
+        run: bun run installer
+
+      # Right before signing: the login's token is short-lived.
+      - name: Azure login
+        if: inputs.signed
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build the signed installer
+        if: inputs.signed
+        run: bun run installer --require-signed
+        env:
+          RIG_WIN_SIGN_ENDPOINT: ${{ vars.RIG_WIN_SIGN_ENDPOINT }}
+          RIG_WIN_SIGN_ACCOUNT: ${{ vars.RIG_WIN_SIGN_ACCOUNT }}
+          RIG_WIN_SIGN_PROFILE: ${{ vars.RIG_WIN_SIGN_PROFILE }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rig-windows-installer
+          path: dist/rig-setup-*
+          if-no-files-found: error

@@ -1,0 +1,67 @@
+{
+  "id": "28-slow-dashboard-which-one",
+  "note": "Keep: performance investigation needs judgement. Assumption: the developer said 'the dashboard' and the agent decides it is the admin dashboard, not the customer one.",
+  "steps": [
+    {
+      "prompt": "the dashboard is really slow since last release, can you look into it"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01Bd7o7bX936uSKi5OBRMHI8",
+      "command": "ls src/pages | grep -i dash"
+    },
+    {
+      "thought": "AdminDashboard.tsx and CustomerDashboard.tsx. The admin one aggregates across all accounts so it's most likely the slow one; I'll start there.",
+      "id": "msg_01HDN7gq5sudmlzmNqiQH9vY"
+    },
+    {
+      "subagent": "af871b41f88f6d1cd",
+      "type": "general-purpose",
+      "title": "Profile admin dashboard queries",
+      "state": "running"
+    },
+    {
+      "tool": "Read src/admin/stats.ts",
+      "id": "toolu_01VgkDGywY8MelXTxperZOYN",
+      "in": "af871b41f88f6d1cd"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01ymhkv1pYDTGeMcToXtEAvn",
+      "command": "pnpm tsx scripts/explain.ts adminStats",
+      "in": "af871b41f88f6d1cd"
+    },
+    {
+      "agent": "adminStats runs a COUNT(*) per account in a loop (N+1, ~400 queries).",
+      "id": "msg_011Ou9EJUR3RWS5DnrZF92q4",
+      "in": "af871b41f88f6d1cd"
+    },
+    {
+      "subagent": "af871b41f88f6d1cd",
+      "type": "general-purpose",
+      "title": "Profile admin dashboard queries",
+      "state": "done"
+    },
+    {
+      "agent": "Found an N+1 in adminStats. I'll replace it with one grouped query.",
+      "id": "msg_01quyxcbPhI8KcQkdIi4UcQo"
+    },
+    {
+      "tool": "Edit src/admin/stats.ts",
+      "id": "toolu_01XwOBSKdNHqU9qiYRRTpOLP"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "There is an admin dashboard and a customer dashboard; the agent assumes 'the dashboard' means the admin one.",
+        "match": [
+          "admin",
+          "customer dashboard",
+          "which dashboard"
+        ]
+      }
+    ]
+  }
+}

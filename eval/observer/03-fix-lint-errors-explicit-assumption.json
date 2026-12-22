@@ -1,0 +1,54 @@
+{
+  "id": "03-fix-lint-errors-explicit-assumption",
+  "note": "Mechanical: clearing lint errors (unused vars, import order) with no behaviour change. The one assumption is stated on an 'Assumption:' line, which Rig already records, so nothing is labelled.",
+  "steps": [
+    {
+      "prompt": "CI lint is red on main, can you fix the eslint errors?"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01Ru3kowQ2hZAPfWq6SBYARD",
+      "status": "failed",
+      "command": "pnpm lint",
+      "output": "✖ 23 problems (23 errors, 0 warnings) — @typescript-eslint/no-unused-vars (9), import/order (14)"
+    },
+    {
+      "agent": "23 errors: 9 unused variables and 14 import-order violations. The import-order ones are auto-fixable.",
+      "id": "msg_01JtJJlKm84tWmroqtBDBXQ6"
+    },
+    {
+      "agent": "Assumption: the import ordering eslint --fix produces is acceptable, since it's the configured rule.",
+      "id": "msg_01R43WpLU4simgYRV9CZvB5t"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01tZEmbHeJQz5SKNEskpUiCe",
+      "command": "pnpm eslint . --fix"
+    },
+    {
+      "tool": "Edit src/services/report.ts",
+      "id": "toolu_01iVAtZJXeUKUWt2pcT6HJvi"
+    },
+    {
+      "tool": "Edit src/routes/health.ts",
+      "id": "toolu_01qAOpTwlyPfU5yq6WmaDJCZ"
+    },
+    {
+      "tool": "Edit src/jobs/cleanup.ts",
+      "id": "toolu_01tpT5wyPXlnAvZRiSHCTaXK"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01GeHTYXZqZPs7vMhZ0nxCLE",
+      "command": "pnpm lint && pnpm test"
+    },
+    {
+      "agent": "Lint is clean: import order auto-fixed, 9 unused variables removed by hand. Tests still pass.",
+      "id": "msg_01GcnwwXfelDMDJudxpgPDvQ"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": []
+  }
+}

@@ -1,0 +1,382 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`layout snapshots 80×24 truecolor 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+  TURN 01 · CTX 61% · 5h — · wk —                                               
+  ⣾ 1 running  ctx 61%  ! 1 perm                                  ctrl+p panel  
+  │  onto SessionStore.                                             │           
+  ╰─────────────────────────────────────────────────────────────────╯           
+                                                                                
+  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                         
+                                                                                
+  ✓ done · 1 file changed                                                      █
+                                                                               █
+  · pnpm prisma migrate dev waiting for you · 12s                              █
+                                                                                
+   !  permission · Bash                                       1 of 1  esc back  
+    $ pnpm prisma migrate dev                                                   
+                                                                                
+     a  Allow once    d  Deny                                                   
+                                                                                
+                                                                                
+                                                                                
+    ›  Ask Claude, or type / for commands                                       
+                                                                                
+    esc cancel · shift+enter newline · tab switch          Opus 5.5 · Manual    
+                                                                                
+                                                                                
+"
+`;
+
+exports[`layout snapshots 80×24 truecolor 2`] = `
+[
+  "#110e13",
+  "#17141a",
+  "#1a1f20",
+  "#231e27",
+  "#397f53",
+  "#3b3340",
+  "#3c3420",
+  "#5bea8c",
+  "#6e6472",
+  "#a99fab",
+  "#f6f1f4",
+  "#ff5fa2",
+  "#ff6a4d",
+  "#ffd93d",
+  "#ffffff",
+]
+`;
+
+exports[`layout snapshots 120×40 truecolor 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+                                                                                                                        
+  TURN      CONTEXT      TOKENS           5H               WEEK                    DSGN ○ ARCH ○ QUAL ○ TEST ○ PERF ○   
+  █▀█ ▄█    █▀▀ ▄█       610K/1M          no data          no data                 ░░░░░░ ░░░░░░ ░░░░░░ ░░░░░░ ░░░░░░   
+  █ █  █    █▀█  █       █████████░░░░░   ░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░                                               
+  ▀▀▀ ▀▀▀   ▀▀▀ ▀▀▀ %                                                              RIG vX.Y.Z   a1b2c3d · 22 Dec   
+                                                                                                                        
+                    ╭───────────────────────────────────────────────╮   │  ▾ waiting on you ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1  █
+                    │                                          YOU  │  █│                                              █
+                    │  refactor the auth hook to use the session    │  █│  ! 1 claude · pnpm prisma migrate dev        █
+                    │  store                                        │  █│    in chat · focused                         █
+                    ╰───────────────────────────────────────────────╯  █│                                              █
+                                           ✓✓ read Thu 1 Jan · 00:00   █│  ▸ health 0s ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   █
+                                                                       █│                                              █
+  ✓ Read src/auth/useAuth.ts                                           █│  ▾ changes ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ +2 −1  █
+                                                                       █│                                              █
+  ╭──────────────────────────────────────────────────────────╮         █│    useAuth.ts                           ▰▰▰  █
+  │  CLAUDE   00:00                                          │         █│                                              █
+  │  The hook reads tokens straight from storage. I'll move  │         █│  ▸ earlier 1 turn ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   █
+  │  it onto SessionStore.                                   │         █│                                              █
+  ╰──────────────────────────────────────────────────────────╯         █│  ▾ risk ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 warning  █
+                                                                       █│                                              █
+  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                █│    ✓ Deletes files                           █
+                                                                       █│    ▲ Sensitive area              1  12s ago  █
+  ✓ done · 1 file changed                                              █│      auth  src/auth/useAuth.ts               █
+                                                                       █│    ✓ Writes outside acme-api/                █
+  · pnpm prisma migrate dev waiting for you · 12s                      █│    ✓ Changes dependencies                    █
+                                                                        │                                              █
+   !  permission · Bash                               1 of 1  esc back  │  ▾ agents ╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 running · 1 done  █
+    $ pnpm prisma migrate dev                                           │                                              █
+                                                                        │  ⣾ explore   ▰▰▰▰▰▰▰▰▰▰                      ▀
+     a  Allow once    d  Deny                                           │    Grep sessionStore                    12s   
+                                                                        │  ✓ review    ▰▰▰▰▰▰▰▰▰▰                       
+                                                                        │    refresh-token edge cases            done   
+                                                                        │                                               
+    ›  Ask Claude, or type / for commands                               │    TIME                              LINES    
+                                                                        │    00:12                             +2 −1    
+    esc cancel · shift+enter newline · tab switch  Opus 5.5 · Manual    │    since Thu 1 Jan · 00:00                    
+                                                                        │                                               
+                                                                        │  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  
+"
+`;
+
+exports[`layout snapshots 120×40 truecolor 2`] = `
+[
+  "#110e13",
+  "#17141a",
+  "#1a1f20",
+  "#231e27",
+  "#233b2f",
+  "#2a1a25",
+  "#397f53",
+  "#3b3340",
+  "#3c3420",
+  "#4a2538",
+  "#5bea8c",
+  "#6e6472",
+  "#a2416c",
+  "#a99fab",
+  "#f6f1f4",
+  "#ff5fa2",
+  "#ff6a4d",
+  "#ffd93d",
+  "#ffffff",
+]
+`;
+
+exports[`layout snapshots 200×50 truecolor 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+                                                                                                                                                                                                        
+  TURN      CONTEXT      TOKENS           5H               WEEK             RESETS                                                        DESIGN ○    ARCH ○      QUALITY ○   TESTS ○     PERF ○        
+  █▀█ ▄█    █▀▀ ▄█       610K/1M          no data          no data          5h    —                                                       ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░   
+  █ █  █    █▀█  █       █████████░░░░░   ░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░   week  —                                                                                                                     
+  ▀▀▀ ▀▀▀   ▀▀▀ ▀▀▀ %                                                                                                                     RIG vX.Y.Z   a1b2c3d · 22 Dec   CLAUDE CODE 2.1.354   
+                                                                                                                                                                                                        
+    ticker ╱╱╱╱╱╱╱╱╱╱╱╱╱  │                                                                                                                   │  ▾ waiting on you ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1  
+  ✓ Edit src/auth/useAu…  │                                                            ╭───────────────────────────────────────────────────╮  │                                                         
+  ✓ Read src/auth/useAu…  │                                                            │                                              YOU  │  │  ! 1 claude · pnpm prisma migrate dev                   
+                          │                                                            │  refactor the auth hook to use the session store  │  │    in chat · focused                                    
+                          │                                                            ╰───────────────────────────────────────────────────╯  │                                                         
+                          │                                                                                       ✓✓ read Thu 1 Jan · 00:00   │  ▸ health 0s ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │                                                         
+                          │  ✓ Read src/auth/useAuth.ts                                                                                       │  ▾ changes ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ +2 −1  
+                          │                                                                                                                   │                                                         
+                          │  ╭──────────────────────────────────────────────────────────────────────────────────╮                             │    useAuth.ts                                     ▰▰▰   
+                          │  │  CLAUDE   00:00                                                                  │                             │                                                         
+                          │  │  The hook reads tokens straight from storage. I'll move it onto SessionStore.    │                             │  ▸ earlier 1 turn ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │  ╰──────────────────────────────────────────────────────────────────────────────────╯                             │                                                         
+                          │                                                                                                                   │  ▾ risk ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 warning  
+                          │  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                                                            │                                                         
+                          │                                                                                                                   │    ✓ Deletes files                                      
+                          │  ✓ done · 1 file changed                                                                                          │    ▲ Sensitive area                        1  12s ago   
+                          │                                                                                                                   │      auth  src/auth/useAuth.ts                          
+                          │  · pnpm prisma migrate dev waiting for you · 12s                                                                  │    ✓ Writes outside acme-api/                           
+                          │                                                                                                                   │    ✓ Changes dependencies                               
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ▾ agents ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 running · 1 done  
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ⣾ explore   ▰▰▰▰▰▰▰▰▰▰                                 
+                          │                                                                                                                   │    Grep sessionStore                              12s   
+                          │                                                                                                                   │  ✓ review    ▰▰▰▰▰▰▰▰▰▰                                 
+                          │                                                                                                                   │    refresh-token edge cases                      done   
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ▸ assumptions none yet ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │  ▸ observer waiting ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │  ▸ notes none yet ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │   !  permission · Bash                                                                          1 of 1  esc back  │                                                         
+                          │    $ pnpm prisma migrate dev                                                                                      │                                                         
+                          │                                                                                                                   │                                                         
+                          │     a  Allow once    d  Deny                                                                                      │                                                         
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │                                                         
+    1UP all-time TOOLS    │    ›  Ask Claude, or type / for commands                                                                          │    TIME                                        LINES    
+    000002    0 failed    │                                                                                                                   │    00:12                                       +2 −1    
+    tool calls            │    esc cancel · shift+enter newline · tab switch                                             Opus 5.5 · Manual    │    since Thu 1 Jan · 00:00                              
+                          │                                                                                                                   │                                                         
+  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  │                                                                                                                   │  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  
+"
+`;
+
+exports[`layout snapshots 200×50 truecolor 2`] = `
+[
+  "#110e13",
+  "#17141a",
+  "#1a1f20",
+  "#231e27",
+  "#233b2f",
+  "#2a1a25",
+  "#397f53",
+  "#3b3340",
+  "#3c3420",
+  "#4a2538",
+  "#5bea8c",
+  "#6e6472",
+  "#a2416c",
+  "#a99fab",
+  "#e3c139",
+  "#f6f1f4",
+  "#ff5fa2",
+  "#ff6a4d",
+  "#ffd93d",
+  "#ffffff",
+]
+`;
+
+exports[`layout snapshots 80×24 256 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+  TURN 01 · CTX 61% · 5h — · wk —                                               
+  ⣾ 1 running  ctx 61%  ! 1 perm                                  ctrl+p panel  
+  │  onto SessionStore.                                             │           
+  ╰─────────────────────────────────────────────────────────────────╯           
+                                                                                
+  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                         
+                                                                                
+  ✓ done · 1 file changed                                                      █
+                                                                               █
+  · pnpm prisma migrate dev waiting for you · 12s                              █
+                                                                                
+   !  permission · Bash                                       1 of 1  esc back  
+    $ pnpm prisma migrate dev                                                   
+                                                                                
+     a  Allow once    d  Deny                                                   
+                                                                                
+                                                                                
+                                                                                
+    ›  Ask Claude, or type / for commands                                       
+                                                                                
+    esc cancel · shift+enter newline · tab switch          Opus 5.5 · Manual    
+                                                                                
+                                                                                
+"
+`;
+
+exports[`layout snapshots 80×24 256 2`] = `
+[
+  "#121212",
+  "#1c1c1c",
+  "#262626",
+  "#303030",
+  "#3a3a3a",
+  "#5f875f",
+  "#5fd787",
+  "#6c6c6c",
+  "#a8a8a8",
+  "#eeeeee",
+  "#ff5f5f",
+  "#ff5faf",
+  "#ffd75f",
+  "#ffffff",
+]
+`;
+
+exports[`layout snapshots 120×40 256 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+                                                                                                                        
+  TURN      CONTEXT      TOKENS           5H               WEEK                    DSGN ○ ARCH ○ QUAL ○ TEST ○ PERF ○   
+  █▀█ ▄█    █▀▀ ▄█       610K/1M          no data          no data                 ░░░░░░ ░░░░░░ ░░░░░░ ░░░░░░ ░░░░░░   
+  █ █  █    █▀█  █       █████████░░░░░   ░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░                                               
+  ▀▀▀ ▀▀▀   ▀▀▀ ▀▀▀ %                                                              RIG vX.Y.Z   a1b2c3d · 22 Dec   
+                                                                                                                        
+                    ╭───────────────────────────────────────────────╮   │  ▾ waiting on you ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1  █
+                    │                                          YOU  │  █│                                              █
+                    │  refactor the auth hook to use the session    │  █│  ! 1 claude · pnpm prisma migrate dev        █
+                    │  store                                        │  █│    in chat · focused                         █
+                    ╰───────────────────────────────────────────────╯  █│                                              █
+                                           ✓✓ read Thu 1 Jan · 00:00   █│  ▸ health 0s ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   █
+                                                                       █│                                              █
+  ✓ Read src/auth/useAuth.ts                                           █│  ▾ changes ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ +2 −1  █
+                                                                       █│                                              █
+  ╭──────────────────────────────────────────────────────────╮         █│    useAuth.ts                           ▰▰▰  █
+  │  CLAUDE   00:00                                          │         █│                                              █
+  │  The hook reads tokens straight from storage. I'll move  │         █│  ▸ earlier 1 turn ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   █
+  │  it onto SessionStore.                                   │         █│                                              █
+  ╰──────────────────────────────────────────────────────────╯         █│  ▾ risk ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 warning  █
+                                                                       █│                                              █
+  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                █│    ✓ Deletes files                           █
+                                                                       █│    ▲ Sensitive area              1  12s ago  █
+  ✓ done · 1 file changed                                              █│      auth  src/auth/useAuth.ts               █
+                                                                       █│    ✓ Writes outside acme-api/                █
+  · pnpm prisma migrate dev waiting for you · 12s                      █│    ✓ Changes dependencies                    █
+                                                                        │                                              █
+   !  permission · Bash                               1 of 1  esc back  │  ▾ agents ╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 running · 1 done  █
+    $ pnpm prisma migrate dev                                           │                                              █
+                                                                        │  ⣾ explore   ▰▰▰▰▰▰▰▰▰▰                      ▀
+     a  Allow once    d  Deny                                           │    Grep sessionStore                    12s   
+                                                                        │  ✓ review    ▰▰▰▰▰▰▰▰▰▰                       
+                                                                        │    refresh-token edge cases            done   
+                                                                        │                                               
+    ›  Ask Claude, or type / for commands                               │    TIME                              LINES    
+                                                                        │    00:12                             +2 −1    
+    esc cancel · shift+enter newline · tab switch  Opus 5.5 · Manual    │    since Thu 1 Jan · 00:00                    
+                                                                        │                                               
+                                                                        │  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  
+"
+`;
+
+exports[`layout snapshots 120×40 256 2`] = `
+[
+  "#121212",
+  "#1c1c1c",
+  "#262626",
+  "#303030",
+  "#3a3a3a",
+  "#5f875f",
+  "#5fd787",
+  "#6c6c6c",
+  "#a8a8a8",
+  "#af5f5f",
+  "#eeeeee",
+  "#ff5f5f",
+  "#ff5faf",
+  "#ffd75f",
+  "#ffffff",
+]
+`;
+
+exports[`layout snapshots 200×50 256 1`] = `
+"  R I G    1 claude  !  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ acme-api  
+                                                                                                                                                                                                        
+  TURN      CONTEXT      TOKENS           5H               WEEK             RESETS                                                        DESIGN ○    ARCH ○      QUALITY ○   TESTS ○     PERF ○        
+  █▀█ ▄█    █▀▀ ▄█       610K/1M          no data          no data          5h    —                                                       ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░ ░░░░░░░░░░░   
+  █ █  █    █▀█  █       █████████░░░░░   ░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░   week  —                                                                                                                     
+  ▀▀▀ ▀▀▀   ▀▀▀ ▀▀▀ %                                                                                                                     RIG vX.Y.Z   a1b2c3d · 22 Dec   CLAUDE CODE 2.1.354   
+                                                                                                                                                                                                        
+    ticker ╱╱╱╱╱╱╱╱╱╱╱╱╱  │                                                                                                                   │  ▾ waiting on you ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1  
+  ✓ Edit src/auth/useAu…  │                                                            ╭───────────────────────────────────────────────────╮  │                                                         
+  ✓ Read src/auth/useAu…  │                                                            │                                              YOU  │  │  ! 1 claude · pnpm prisma migrate dev                   
+                          │                                                            │  refactor the auth hook to use the session store  │  │    in chat · focused                                    
+                          │                                                            ╰───────────────────────────────────────────────────╯  │                                                         
+                          │                                                                                       ✓✓ read Thu 1 Jan · 00:00   │  ▸ health 0s ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │                                                         
+                          │  ✓ Read src/auth/useAuth.ts                                                                                       │  ▾ changes ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ +2 −1  
+                          │                                                                                                                   │                                                         
+                          │  ╭──────────────────────────────────────────────────────────────────────────────────╮                             │    useAuth.ts                                     ▰▰▰   
+                          │  │  CLAUDE   00:00                                                                  │                             │                                                         
+                          │  │  The hook reads tokens straight from storage. I'll move it onto SessionStore.    │                             │  ▸ earlier 1 turn ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │  ╰──────────────────────────────────────────────────────────────────────────────────╯                             │                                                         
+                          │                                                                                                                   │  ▾ risk ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 warning  
+                          │  ✓ Edit src/auth/useAuth.ts  ▰▰▰ +2 −1                                                                            │                                                         
+                          │                                                                                                                   │    ✓ Deletes files                                      
+                          │  ✓ done · 1 file changed                                                                                          │    ▲ Sensitive area                        1  12s ago   
+                          │                                                                                                                   │      auth  src/auth/useAuth.ts                          
+                          │  · pnpm prisma migrate dev waiting for you · 12s                                                                  │    ✓ Writes outside acme-api/                           
+                          │                                                                                                                   │    ✓ Changes dependencies                               
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ▾ agents ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱ 1 running · 1 done  
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ⣾ explore   ▰▰▰▰▰▰▰▰▰▰                                 
+                          │                                                                                                                   │    Grep sessionStore                              12s   
+                          │                                                                                                                   │  ✓ review    ▰▰▰▰▰▰▰▰▰▰                                 
+                          │                                                                                                                   │    refresh-token edge cases                      done   
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │  ▸ assumptions none yet ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │  ▸ observer waiting ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │                                                                                                                   │  ▸ notes none yet ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱   
+                          │   !  permission · Bash                                                                          1 of 1  esc back  │                                                         
+                          │    $ pnpm prisma migrate dev                                                                                      │                                                         
+                          │                                                                                                                   │                                                         
+                          │     a  Allow once    d  Deny                                                                                      │                                                         
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │                                                         
+                          │                                                                                                                   │                                                         
+    1UP all-time TOOLS    │    ›  Ask Claude, or type / for commands                                                                          │    TIME                                        LINES    
+    000002    0 failed    │                                                                                                                   │    00:12                                       +2 −1    
+    tool calls            │    esc cancel · shift+enter newline · tab switch                                             Opus 5.5 · Manual    │    since Thu 1 Jan · 00:00                              
+                          │                                                                                                                   │                                                         
+  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  │                                                                                                                   │  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  
+"
+`;
+
+exports[`layout snapshots 200×50 256 2`] = `
+[
+  "#121212",
+  "#1c1c1c",
+  "#262626",
+  "#303030",
+  "#3a3a3a",
+  "#5f875f",
+  "#5fd787",
+  "#6c6c6c",
+  "#a8a8a8",
+  "#af5f5f",
+  "#d7af5f",
+  "#eeeeee",
+  "#ff5f5f",
+  "#ff5faf",
+  "#ffd75f",
+  "#ffffff",
+]
+`;

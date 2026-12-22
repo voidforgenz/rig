@@ -1,0 +1,34 @@
+{
+  "id": "10-extract-magic-numbers",
+  "note": "Mechanical: extracting literals into named constants with no behaviour change. No assumptions: the developer named the constants and the file.",
+  "steps": [
+    {
+      "prompt": "In src/ui/pagination.ts pull the magic numbers out into constants: 20 -> DEFAULT_PAGE_SIZE, 100 -> MAX_PAGE_SIZE, 5 -> SIBLING_PAGES. Export them from the same file."
+    },
+    {
+      "tool": "Read src/ui/pagination.ts",
+      "id": "toolu_01fytajltIZCRrxv3LbFtMnP"
+    },
+    {
+      "agent": "20 appears 3 times, 100 twice, 5 once, all in the senses you described.",
+      "id": "msg_01o52BiMllKHsl4XEMyqHLiZ"
+    },
+    {
+      "tool": "Edit src/ui/pagination.ts",
+      "id": "toolu_015JF19rUyfIA1BIBTPKGirk"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01wcKpqotjTN0WrzpcafQscN",
+      "command": "pnpm vitest run src/ui/pagination"
+    },
+    {
+      "agent": "Added the three exported constants and replaced all six literals; pagination tests pass.",
+      "id": "msg_01JF2g0bn49DRYrOlnKSFH3l"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": []
+  }
+}

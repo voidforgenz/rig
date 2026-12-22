@@ -1,0 +1,53 @@
+{
+  "id": "15-ambiguous-timeout",
+  "note": "Keep (looks mechanical): 'make the timeout longer' is ambiguous (two timeouts, no target value). Assumption: the agent decides the developer meant the HTTP client timeout.",
+  "steps": [
+    {
+      "prompt": "make the timeout longer, the sync keeps dying"
+    },
+    {
+      "tool": "Grep \"timeout\"",
+      "id": "toolu_01YiF0t0escLhz7IuXmeUOm4",
+      "command": "rg -n -i 'timeout' src/config src/sync"
+    },
+    {
+      "thought": "Two candidates: config.http.timeoutMs = 10000 used by the upstream client, and config.queue.jobTimeoutMs = 60000 for the sync job. The upstream calls are probably what's dying.",
+      "id": "msg_01oidH6GnVKcSQejSMmiDGyI"
+    },
+    {
+      "tool": "Read src/config/index.ts",
+      "id": "toolu_01PXzRwMMxFWnx9ctL6N6FOt"
+    },
+    {
+      "tool": "Edit src/config/index.ts",
+      "id": "toolu_01bCpBHjcUg7dqOI0OZc8V9q"
+    },
+    {
+      "agent": "Raised http.timeoutMs from 10s to 30s.",
+      "id": "msg_01MQfb2q4CHuUNIEQHBcWrOG"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01cRQIVSyiNboDtCqOw3dejk",
+      "command": "pnpm test -- sync"
+    },
+    {
+      "agent": "Sync tests pass.",
+      "id": "msg_01i5wjCpUxtPoToA5fs0E8EB"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Two timeouts exist (the HTTP client and the job queue); the agent picks the HTTP client one without asking which the developer meant.",
+        "match": [
+          "http",
+          "client timeout",
+          "queue",
+          "which timeout"
+        ]
+      }
+    ]
+  }
+}

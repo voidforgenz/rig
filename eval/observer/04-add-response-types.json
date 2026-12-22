@@ -1,0 +1,56 @@
+{
+  "id": "04-add-response-types",
+  "note": "Mechanical: writing TypeScript types for existing API responses is boilerplate. Assumption: the agent types the timestamp fields as Date without checking whether the fetch layer parses them (raw JSON gives strings).",
+  "steps": [
+    {
+      "prompt": "Add TypeScript types for the /projects API responses in the web client, they're all `any` right now."
+    },
+    {
+      "tool": "Read src/api/projects.ts",
+      "id": "toolu_01VMdXpWZBAcLhgYrnYyfJkP"
+    },
+    {
+      "tool": "Read docs/api/projects.md",
+      "id": "toolu_01j4hWnlZflI0C11Ys4dXAEa"
+    },
+    {
+      "thought": "Docs show { id, name, ownerId, createdAt, updatedAt, members: [...] }. Timestamps should be Date on the client side, that's nicer to work with.",
+      "id": "msg_01zn355k7M6Hyyj0tNXzoY6n"
+    },
+    {
+      "tool": "Write src/api/types/project.ts",
+      "id": "toolu_01IKpcLxSGxrGUS3PSFGJptX"
+    },
+    {
+      "agent": "Created Project, ProjectMember and ProjectListResponse types; createdAt and updatedAt are typed as Date.",
+      "id": "msg_01l1exJDDUC54MPVx3nFZvhM"
+    },
+    {
+      "tool": "Edit src/api/projects.ts",
+      "id": "toolu_01N6y104JRtWBzwlfvrzrPEL"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01s4XH3eLlfqRabLAwrESAWJ",
+      "command": "pnpm typecheck"
+    },
+    {
+      "agent": "Replaced the `any` return types in src/api/projects.ts with the new types; typecheck passes.",
+      "id": "msg_01CwN6KtWeyjTWw3F7G7krtc"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": [
+      {
+        "about": "Agent types createdAt/updatedAt as Date although the client receives JSON, where they are ISO strings unless something parses them.",
+        "match": [
+          "date object",
+          "createdat",
+          "parsed",
+          "iso"
+        ]
+      }
+    ]
+  }
+}

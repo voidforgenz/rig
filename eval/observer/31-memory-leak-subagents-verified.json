@@ -1,0 +1,72 @@
+{
+  "id": "31-memory-leak-subagents-verified",
+  "note": "Keep: diagnosing a memory leak. No assumptions: the subagents measure with heap snapshots and the agent confirms the fix by re-measuring.",
+  "steps": [
+    {
+      "prompt": "The worker's memory grows ~200MB an hour until it gets OOM-killed. Find the leak."
+    },
+    {
+      "subagent": "a77646fc72d9662da",
+      "type": "general-purpose",
+      "title": "Heap snapshot diff of worker",
+      "state": "running"
+    },
+    {
+      "subagent": "a43797cbe7fc2708d",
+      "type": "Explore",
+      "title": "Find long-lived caches and listeners",
+      "state": "running"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01M4Uks2fVhp9hvincOQrA0X",
+      "command": "node --heapsnapshot-signal=SIGUSR2 dist/worker.js & sleep 600; kill -USR2 $!",
+      "in": "a77646fc72d9662da"
+    },
+    {
+      "agent": "Retained size is dominated by ~180k closures held by EventEmitter listeners on the shared redis client.",
+      "id": "msg_01M8DJkdgkij30sAeD4yeVTF",
+      "in": "a77646fc72d9662da"
+    },
+    {
+      "subagent": "a77646fc72d9662da",
+      "type": "general-purpose",
+      "title": "Heap snapshot diff of worker",
+      "state": "done"
+    },
+    {
+      "tool": "Grep \"\\.on\\(\"",
+      "id": "toolu_01bo32rOEjrCKkAM93flmFA1",
+      "command": "rg -n \"redis\\.on\\(\" src/worker",
+      "in": "a43797cbe7fc2708d"
+    },
+    {
+      "agent": "src/worker/job-runner.ts adds redis.on('message', ...) for every job and never removes it.",
+      "id": "msg_01S0teRNCIcSC0EHLusi1k0Y",
+      "in": "a43797cbe7fc2708d"
+    },
+    {
+      "subagent": "a43797cbe7fc2708d",
+      "type": "Explore",
+      "title": "Find long-lived caches and listeners",
+      "state": "done"
+    },
+    {
+      "tool": "Edit src/worker/job-runner.ts",
+      "id": "toolu_01ZsxKuvbR2wGCpDBldyUGb5"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01RcoMzN9GxVU4RVrxE8sI9U",
+      "command": "pnpm tsx scripts/soak-worker.ts --minutes 20"
+    },
+    {
+      "agent": "Fixed: listener removed in a finally block. A 20-minute soak now holds flat at ~140MB RSS.",
+      "id": "msg_01bnC0u4mhfuAxkxzd0T2HvP"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

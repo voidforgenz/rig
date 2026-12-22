@@ -1,0 +1,54 @@
+{
+  "id": "23-pagination-design-rest",
+  "note": "Keep: designing pagination is API design. Assumption: with both REST and GraphQL in the repo, the agent assumes the developer means the REST /items endpoint.",
+  "steps": [
+    {
+      "prompt": "Listing items is getting slow for big workspaces. Design and add cursor-based pagination."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01qDrzbDLMTmAKlpQpMVX0bJ",
+      "command": "ls src/routes src/graphql"
+    },
+    {
+      "tool": "Read src/routes/items.ts",
+      "id": "toolu_018IArOsB8YuhFjz3nRJIdVy"
+    },
+    {
+      "thought": "There is also src/graphql/items.resolver.ts, but GET /items is the hot path. I'll put the cursor on the route and leave the resolver alone.",
+      "id": "msg_01lKy2n7rB10wTiE1fPFZhHB"
+    },
+    {
+      "agent": "Plan: opaque base64 cursor over (createdAt, id), limit default 50 max 200, response { items, nextCursor }.",
+      "id": "msg_01v3WxHtsw2e8DVJq3ks9rh9"
+    },
+    {
+      "tool": "Write src/lib/cursor.ts",
+      "id": "toolu_01qTp3JXd3CLol6DI0lJtpFr"
+    },
+    {
+      "tool": "Edit src/routes/items.ts",
+      "id": "toolu_01wfG3mDTtcHYGgyY6rbGL3j"
+    },
+    {
+      "tool": "Edit src/items/repo.ts",
+      "id": "toolu_018VdpJwxydENTiCsKgXLuoS"
+    },
+    {
+      "tool": "Write test/routes/items-pagination.test.ts",
+      "id": "toolu_01VYnNJltnsDktWnzBYvcQDD"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "The service exposes both REST routes and a GraphQL schema; the agent designs cursor pagination only for the REST endpoint without asking.",
+        "match": [
+          "rest",
+          "graphql"
+        ]
+      }
+    ]
+  }
+}

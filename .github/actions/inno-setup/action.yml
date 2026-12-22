@@ -1,0 +1,14 @@
+name: Inno Setup
+description: Installs Inno Setup 6.7.3, checked by its hash, and sets RIG_ISCC for scripts/installer.ts.
+runs:
+  using: composite
+  steps:
+    - shell: pwsh
+      run: |
+        $file = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+        Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe' -OutFile $file
+        $hash = (Get-FileHash $file -Algorithm SHA256).Hash
+        if ($hash -ne '9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732') { throw "Inno Setup: unexpected sha256 $hash" }
+        $setup = Start-Process $file '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' -Wait -PassThru
+        if ($setup.ExitCode -ne 0) { throw "Inno Setup: exit $($setup.ExitCode)" }
+        "RIG_ISCC=$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" >> $env:GITHUB_ENV

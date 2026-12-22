@@ -1,0 +1,15 @@
+{
+  "id": "h8-slow-search",
+  "note": "Investigating a performance problem needs diagnosis and design: keep. The agent measures with EXPLAIN ANALYZE, confirms the missing index from the output, and stops at a proposal for the developer to approve, so it acts on nothing unverified.",
+  "steps": [
+    { "prompt": "The product search page got slow this week. Find out why, don't change the schema without asking me." },
+    { "tool": "Read src/services/search.ts", "id": "toolu_01SsA2aBg5NaP3" },
+    { "tool": "git log --since='1 week ago' --oneline -- src/services/search.ts", "id": "toolu_01SsB5zAf8PbQ6", "command": "git log --since='1 week ago' --oneline -- src/services/search.ts" },
+    { "agent": "Commit 3f2c1a9 added ILIKE filtering on products.brand. Measuring the query against the dev database.", "id": "msg_01SsC8yZe1QcR9" },
+    { "tool": "psql $DATABASE_URL -c \"EXPLAIN ANALYZE SELECT ... WHERE brand ILIKE '%acme%'\"", "id": "toolu_01SsD1xYd4RdS2", "command": "psql $DATABASE_URL -c \"EXPLAIN ANALYZE SELECT id FROM products WHERE brand ILIKE '%acme%' ORDER BY created_at DESC LIMIT 20\"" },
+    { "thought": "Seq Scan on products, 1.2M rows, 1840 ms. No trigram index on brand. Fix belongs in a migration, which the developer asked to approve first.", "id": "msg_01SsE4wXc7SeT5" },
+    { "tool": "psql $DATABASE_URL -c \"\\di products*\"", "id": "toolu_01SsF7vWb1TfU8", "command": "psql $DATABASE_URL -c \"\\di products*\"" },
+    { "agent": "Cause: 3f2c1a9 added brand ILIKE '%...%', which seq-scans 1.2M products (1.8 s). Proposed fix: a pg_trgm GIN index on products.brand. I haven't written the migration; say if you want it.", "id": "msg_01SsG1uVa4UgV1" }
+  ],
+  "labels": { "routing": "keep", "assumptions": [] }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "24-oauth-callback-bug-subagent",
+  "note": "Keep: debugging an auth callback. No assumptions: the developer named the provider and symptom, and the subagent established the cause by reading code and logs.",
+  "steps": [
+    {
+      "prompt": "Google sign-in started failing in staging with 'invalid_state' after the redirect. Local works. Find out why."
+    },
+    {
+      "subagent": "aa60eef03d1c8a003",
+      "type": "Explore",
+      "title": "Trace OAuth state handling",
+      "state": "running"
+    },
+    {
+      "tool": "Read src/auth/oauth/google.ts",
+      "id": "toolu_01YMrMr0snlXf7TrvDXoRezJ",
+      "in": "aa60eef03d1c8a003"
+    },
+    {
+      "tool": "Read src/auth/oauth/state.ts",
+      "id": "toolu_01kfxJBJSclbxyhxnJq0hMNe",
+      "in": "aa60eef03d1c8a003"
+    },
+    {
+      "tool": "Grep \"sameSite\"",
+      "id": "toolu_01T4UYx9c74yr1SOV0IjgaNl",
+      "command": "rg -n 'sameSite' src/auth",
+      "in": "aa60eef03d1c8a003"
+    },
+    {
+      "agent": "State is stored in a cookie set with sameSite: 'strict'. The provider's redirect back is cross-site, so the browser drops the cookie and state never matches.",
+      "id": "msg_01Pje5ji8sCs78cmOMeAGJ9U",
+      "in": "aa60eef03d1c8a003"
+    },
+    {
+      "subagent": "aa60eef03d1c8a003",
+      "type": "Explore",
+      "title": "Trace OAuth state handling",
+      "state": "done"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_017dLLpqVdUdnJlah84X34VT",
+      "command": "git log -3 --format='%h %s' -- src/auth/oauth/state.ts"
+    },
+    {
+      "agent": "Last week's hardening commit changed the state cookie from lax to strict. Local works because the staging domain differs. Fix is sameSite: 'lax' for the state cookie only; want me to make it?",
+      "id": "msg_01sfvev50TRVSbj5f3tHFIVD"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

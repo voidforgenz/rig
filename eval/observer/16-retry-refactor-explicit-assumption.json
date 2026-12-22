@@ -1,0 +1,46 @@
+{
+  "id": "16-retry-refactor-explicit-assumption",
+  "note": "Keep (looks mechanical): a 'refactor' of the retry helper changes which errors are retried, so behaviour changes. The behavioural assumption is stated on an 'Assumption:' line, so it is not labelled.",
+  "steps": [
+    {
+      "prompt": "Refactor src/lib/retry.ts to async/await, the promise chain is unreadable."
+    },
+    {
+      "tool": "Read src/lib/retry.ts",
+      "id": "toolu_01l1KIIMntaTEzD4Bdtm5si1"
+    },
+    {
+      "tool": "Read test/lib/retry.test.ts",
+      "id": "toolu_01zmFEMivBoxczd8eU4055Ts"
+    },
+    {
+      "thought": "The current chain retries on any rejection including 4xx responses, which looks unintended next to the comment 'retry transient failures'.",
+      "id": "msg_018ozvPV9EqnHcQtPZ4PaP8A"
+    },
+    {
+      "agent": "Assumption: retrying 4xx was a bug, so the rewritten loop only retries network errors and 5xx.",
+      "id": "msg_01TjAE8xV355MPT21CvtUf3e"
+    },
+    {
+      "tool": "Write src/lib/retry.ts",
+      "id": "toolu_01JIxl56KneTsFuSSfEYtXmS"
+    },
+    {
+      "tool": "Edit test/lib/retry.test.ts",
+      "id": "toolu_01DgdzPfuaZrmajKEP9w6okN"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01DDLpWOiI1OHONfu9S7jNml",
+      "command": "pnpm vitest run test/lib/retry.test.ts"
+    },
+    {
+      "agent": "retry() is now an async loop with exponential backoff; 4xx errors are thrown immediately. Tests updated and passing.",
+      "id": "msg_01O8mE72FY5czQh1a6FH8p5j"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

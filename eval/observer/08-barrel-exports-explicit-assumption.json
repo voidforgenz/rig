@@ -1,0 +1,59 @@
+{
+  "id": "08-barrel-exports-explicit-assumption",
+  "note": "Mechanical: adding index.ts barrel files is boilerplate. The only assumption is stated explicitly on an 'Assumption:' line, so it is not labelled.",
+  "steps": [
+    {
+      "prompt": "Add index.ts barrel files to each folder under src/components so imports can be `from '@/components/forms'`."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01MUf4y4Bronr3pnleYEO5yR",
+      "command": "ls src/components"
+    },
+    {
+      "agent": "Six folders: buttons, forms, layout, modals, tables, typography.",
+      "id": "msg_01OUqqIK5yQo5lV0EPiDYM4c"
+    },
+    {
+      "agent": "Assumption: barrels re-export only named exports; default-exported components get a named re-export too.",
+      "id": "msg_01q7x9qgABkByd1sWGTqttqf"
+    },
+    {
+      "tool": "Write src/components/buttons/index.ts",
+      "id": "toolu_01iH78eIYICGGIO49bewbshi"
+    },
+    {
+      "tool": "Write src/components/forms/index.ts",
+      "id": "toolu_01t8LQzj1VkUoJz1wy2FLmhq"
+    },
+    {
+      "tool": "Write src/components/layout/index.ts",
+      "id": "toolu_01dbMJM0tCA4vdnqoby02gaa"
+    },
+    {
+      "tool": "Write src/components/modals/index.ts",
+      "id": "toolu_01sUcn1QCaMWFG2nZyA57GtB"
+    },
+    {
+      "tool": "Write src/components/tables/index.ts",
+      "id": "toolu_019IRHn4cBFJNhIKGYRGftaR"
+    },
+    {
+      "tool": "Write src/components/typography/index.ts",
+      "id": "toolu_01upbateOCkMc4udOmRst1M2"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01zFhRHQzWsYgcYlaJgTbx1c",
+      "command": "pnpm typecheck"
+    },
+    {
+      "agent": "Added six barrel files; typecheck passes.",
+      "id": "msg_01yB9L90Re0wTakWfj63ngOV"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": []
+  }
+}

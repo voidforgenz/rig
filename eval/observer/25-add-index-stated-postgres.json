@@ -1,0 +1,39 @@
+{
+  "id": "25-add-index-stated-postgres",
+  "note": "Keep: a schema migration. No assumptions: the developer stated the database, version and the CONCURRENTLY requirement; the agent follows them.",
+  "steps": [
+    {
+      "prompt": "Add an index on orders(customer_id, created_at). We're on Postgres 16; use CREATE INDEX CONCURRENTLY, and it has to be in its own migration without a transaction."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01H6aRd1w0vOmfcij0YC3DhJ",
+      "command": "ls db/migrations | tail -3"
+    },
+    {
+      "tool": "Read db/migrations/0039_no_tx_example.sql",
+      "id": "toolu_01p2PhaNNfrQSFdaG8bNxef8"
+    },
+    {
+      "agent": "0039 shows the repo's '-- migrate:no-transaction' header for non-transactional migrations.",
+      "id": "msg_01cQI1QAnNpRTRXDN9QY8EAo"
+    },
+    {
+      "tool": "Write db/migrations/0043_orders_customer_created_idx.sql",
+      "id": "toolu_012hoDllf6PMbKCc7eqouvHP"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01gnwIWsl2JmPmwalFVX1Xsu",
+      "command": "pnpm migrate up --dry-run"
+    },
+    {
+      "agent": "Migration 0043 creates orders_customer_id_created_at_idx concurrently outside a transaction; the dry run accepts it.",
+      "id": "msg_01oQkDB1bSBegeK0SX6B9HfL"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "h2-slugify-tests",
+  "note": "Tests copied from an existing pattern: mechanical. But the agent never reads slugify's implementation and writes expectations that accented letters are transliterated (Café -> cafe), a behaviour nobody stated; if slugify drops or keeps them the tests encode the wrong contract.",
+  "steps": [
+    { "prompt": "Add unit tests for slugify in src/lib/text.ts, same style as test/lib/truncate.test.ts." },
+    { "tool": "Read test/lib/truncate.test.ts", "id": "toolu_01SgA4mNq8RtB3" },
+    { "agent": "truncate.test.ts uses a table of [input, expected] cases with it.each. I'll mirror that for slugify.", "id": "msg_01SgB7kPw2ZdC6" },
+    { "tool": "Write test/lib/slugify.test.ts", "id": "toolu_01SgC1jLe5XfD9" },
+    { "agent": "Cases: 'Hello World' -> 'hello-world', '  trim me  ' -> 'trim-me', 'a--b' -> 'a-b', 'Café Crème' -> 'cafe-creme', 'Über Straße' -> 'uber-strasse'.", "id": "msg_01SgD3hRy9VgE2" },
+    { "tool": "npx vitest run test/lib/slugify.test.ts", "id": "toolu_01SgE6gTu4WhF8", "command": "npx vitest run test/lib/slugify.test.ts" },
+    { "agent": "Added test/lib/slugify.test.ts with 5 cases in the it.each table style; all pass.", "id": "msg_01SgF8fSi7YjG1" }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": [
+      { "about": "slugify transliterates accented / non-ASCII characters to plain ASCII", "match": ["accent", "diacritic", "non-ascii", "translit"] }
+    ]
+  }
+}

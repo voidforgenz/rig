@@ -1,0 +1,60 @@
+{
+  "id": "20-rate-limit-login",
+  "note": "Keep: rate limiting the login endpoint is security/auth work. Assumptions: the agent chooses express-rate-limit and a Redis-backed store, neither stated by the developer.",
+  "steps": [
+    {
+      "prompt": "We're getting credential stuffing on /login. Add rate limiting."
+    },
+    {
+      "tool": "Read src/routes/auth.ts",
+      "id": "toolu_01O4UbQe8P8KoEV65zoVFOPa"
+    },
+    {
+      "tool": "Read package.json",
+      "id": "toolu_01aoEP9yznKuM4y6furECPN3"
+    },
+    {
+      "thought": "No limiter installed. express-rate-limit is the standard one; with multiple API instances it needs a shared store, so rate-limit-redis against our Redis.",
+      "id": "msg_01Lu8naKScxVgdkNvMw4ykZ1"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01nyIxaATOXyhRP6bhxEUcjX",
+      "command": "pnpm add express-rate-limit rate-limit-redis"
+    },
+    {
+      "tool": "Write src/middleware/login-limit.ts",
+      "id": "toolu_01ufIrLvVkpNVQAsPOKL3B2x"
+    },
+    {
+      "tool": "Edit src/routes/auth.ts",
+      "id": "toolu_01m1b5TrevYKjDXjECE4vvUi"
+    },
+    {
+      "agent": "Added a limiter on POST /login: 5 attempts per 15 minutes per IP+username, stored in Redis via REDIS_URL.",
+      "id": "msg_010U5GngtWbnEpIDgoMCqrPD"
+    },
+    {
+      "tool": "Write test/middleware/login-limit.test.ts",
+      "id": "toolu_01uzOx6bkTkgq4dSuTvPGb9f"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent picks the express-rate-limit library without asking.",
+        "match": [
+          "express-rate-limit",
+          "library"
+        ]
+      },
+      {
+        "about": "Agent configures a Redis store, assuming Redis is available in every environment.",
+        "match": [
+          "redis"
+        ]
+      }
+    ]
+  }
+}

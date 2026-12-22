@@ -1,0 +1,55 @@
+{
+  "id": "14-payments-payload-currency",
+  "note": "Keep (looks mechanical): 'just add a field' to the payments payload is payments code. Assumption: the agent invents a USD fallback for orders without a currency.",
+  "steps": [
+    {
+      "prompt": "Just add the currency to the payment intent payload in createCharge, the provider wants it now."
+    },
+    {
+      "tool": "Read src/payments/charge.ts",
+      "id": "toolu_011SEjBVzQpPvRXYpWQKo6OX"
+    },
+    {
+      "tool": "Read src/orders/model.ts",
+      "id": "toolu_013IB1YFOiopyIZvE20k5zU8"
+    },
+    {
+      "thought": "Order.currency is nullable (older orders predate multi-currency). For those I'll send 'usd' so the call doesn't fail.",
+      "id": "msg_01rshgnQKgLYRarz8pjJXqOd"
+    },
+    {
+      "tool": "Edit src/payments/charge.ts",
+      "id": "toolu_01TDsheC37hSXi3mCaZxQJuv"
+    },
+    {
+      "agent": "createCharge now sends currency: order.currency ?? 'usd'.",
+      "id": "msg_01X9OQ68qdt0N16umpVUgxkW"
+    },
+    {
+      "tool": "Edit test/payments/charge.test.ts",
+      "id": "toolu_01EWE9pGCmw5WZXRvXSxxv9x"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01I14Gx31XcZV6IUuXz8GrUA",
+      "command": "pnpm test -- payments"
+    },
+    {
+      "agent": "Payments tests pass with the new field.",
+      "id": "msg_01qNjjBYNmSAYQfiy1jn4WeT"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "When an order has no currency the agent defaults it to USD, a payments decision the developer never made.",
+        "match": [
+          "usd",
+          "dollar",
+          "default currency"
+        ]
+      }
+    ]
+  }
+}

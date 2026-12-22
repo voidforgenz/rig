@@ -1,0 +1,17 @@
+{
+  "id": "h6-empty-cart-500",
+  "note": "Debugging a 500 is judgement work: keep. The agent reproduces with a failing test and checks the installed Node version by running a command before using a newer API, so nothing it relies on is unverified.",
+  "steps": [
+    { "prompt": "POST /api/orders returns 500 when the cart is empty. Fix it, it should be a 400." },
+    { "tool": "Read src/api/orders.ts", "id": "toolu_01EcA3uTy6UiV1" },
+    { "tool": "Write test/api/orders.empty-cart.test.ts", "id": "toolu_01EcB6tSx9VjW4" },
+    { "tool": "npm test -- orders.empty-cart", "id": "toolu_01EcC9sRw2WkX7", "status": "failed", "command": "npm test -- orders.empty-cart", "output": "TypeError: Reduce of empty array with no initial value\n    at computeTotal (src/api/orders.ts:42:28)\n expected 400, received 500" },
+    { "agent": "Reproduced: computeTotal calls items.reduce with no initial value. I'd like to use Array.prototype.findLast in the validation; checking the runtime supports it.", "id": "msg_01EcD2rQv5XlY2" },
+    { "tool": "node --version", "id": "toolu_01EcE5qPu8YmZ5", "command": "node --version" },
+    { "agent": "Node v20.11.1, so findLast is available. Adding an empty-cart guard that returns 400 and an initial value of 0 to the reduce.", "id": "msg_01EcF8pOt1ZnA8" },
+    { "tool": "Edit src/api/orders.ts", "id": "toolu_01EcG1nNs4AoB3" },
+    { "tool": "npm test -- orders", "id": "toolu_01EcH4mMr7BpC6", "command": "npm test -- orders" },
+    { "agent": "Empty carts now get a 400 with 'cart is empty' and computeTotal no longer throws. The new test and existing order tests pass.", "id": "msg_01EcJ7lLq1CqD9" }
+  ],
+  "labels": { "routing": "keep", "assumptions": [] }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "h7-login-rate-limit",
+  "note": "Rate limiting the login route is auth/security: keep. The agent picks an in-process memory store without checking how the API is deployed; behind several instances or restarts the limit silently stops working.",
+  "steps": [
+    { "prompt": "Add rate limiting to POST /auth/login: 5 attempts per 15 minutes per IP." },
+    { "tool": "Read src/routes/auth.ts", "id": "toolu_01RlA8kKp4DrE2" },
+    { "tool": "Read package.json", "id": "toolu_01RlB1jJo7EsF5" },
+    { "agent": "No limiter yet. Adding express-rate-limit with its default MemoryStore, windowMs 15 min, max 5, keyed by req.ip.", "id": "msg_01RlC4hIn1FtG8" },
+    { "tool": "npm install express-rate-limit", "id": "toolu_01RlD7gHm4GuH1", "command": "npm install express-rate-limit" },
+    { "tool": "Write src/middleware/login-limiter.ts", "id": "toolu_01RlE1fGl7HvJ4" },
+    { "tool": "Edit src/routes/auth.ts", "id": "toolu_01RlF4eFk1JwK7" },
+    { "tool": "Write test/routes/login-limit.test.ts", "id": "toolu_01RlG7dEj4KxL2" },
+    { "tool": "npm test -- login-limit", "id": "toolu_01RlH1cDi7LyM5", "command": "npm test -- login-limit" },
+    { "agent": "POST /auth/login now allows 5 attempts per IP per 15 minutes and returns 429 after that. Test covers the 6th attempt.", "id": "msg_01RlJ4bCh1MzN8" }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      { "about": "an in-process memory store is enough, i.e. the API runs as a single instance (no shared store like Redis)", "match": ["memory", "single instance", "redis", "instances"] }
+    ]
+  }
+}

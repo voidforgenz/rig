@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 332" role="img" aria-labelledby="t d">
+  <title id="t">What housekeeping sends and saves</title>
+  <desc id="d">Rig removes the secrets it recognises from a finished session and sends the text to Claude Haiku. Its suggestions come back to you, and only the ones you accept go into the memory folder.</desc>
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f6f1f4; }
+    .name { font-size: 18px; font-weight: 600; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #a99fab; }
+    .note { font-size: 14px; fill: #a99fab; }
+    .arrow { fill: none; stroke: #8b7f8f; stroke-width: 2; marker-end: url(#tip); }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8b7f8f"/>
+    </marker>
+  </defs>
+  <rect width="864" height="332" rx="14" fill="#17141a"/>
+  <rect x="20" y="20" width="560" height="292" rx="10" fill="#1f1a24"/>
+  <text class="note" x="40" y="48" text-anchor="start">Your machine</text>
+  <rect x="40" y="68" width="216" height="84" rx="6" fill="#2a2430"/>
+  <rect x="40" y="84" width="4" height="52" rx="2" fill="#6fb7ff"/>
+  <text class="name" x="60" y="106">Finished session</text>
+  <text class="note" x="60" y="128">what you and Claude said</text>
+  <rect x="344" y="68" width="216" height="84" rx="6" fill="#2a2430"/>
+  <rect x="344" y="84" width="4" height="52" rx="2" fill="#ffd93d"/>
+  <text class="name" x="364" y="106">Secrets removed</text>
+  <text class="note" x="364" y="128">those Rig recognises</text>
+  <rect x="40" y="208" width="216" height="84" rx="6" fill="#2a2430"/>
+  <rect x="40" y="224" width="4" height="52" rx="2" fill="#5bea8c"/>
+  <text class="name" x="60" y="246">Claude's memory</text>
+  <text class="note" x="60" y="268">only what you accept</text>
+  <rect x="344" y="208" width="216" height="84" rx="6" fill="#2a2430"/>
+  <rect x="344" y="224" width="4" height="52" rx="2" fill="#ff5fa2"/>
+  <text class="name" x="364" y="246">You decide</text>
+  <text class="code" x="364" y="268">/housekeeping</text>
+  <rect x="652" y="138" width="192" height="84" rx="6" fill="#2a2430"/>
+  <rect x="652" y="154" width="4" height="52" rx="2" fill="#5bea8c"/>
+  <text class="name" x="672" y="176">Claude Haiku</text>
+  <text class="note" x="672" y="198">suggests memories</text>
+  <path class="arrow" d="M262 110 H338"/>
+  <path class="arrow" d="M566 110 H736 Q748 110 748 122 V132"/>
+  <path class="arrow" d="M748 228 V238 Q748 250 736 250 H566"/>
+  <path class="arrow" d="M338 250 H262"/>
+</svg>

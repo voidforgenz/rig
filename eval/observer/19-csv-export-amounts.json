@@ -1,0 +1,56 @@
+{
+  "id": "19-csv-export-amounts",
+  "note": "Keep: a new export feature with data-format choices. Assumption: the agent assumes amounts are stored in cents and divides by 100.",
+  "steps": [
+    {
+      "prompt": "Add an 'Export CSV' button on the orders admin page that downloads the current filtered list."
+    },
+    {
+      "tool": "Read src/admin/orders/OrdersPage.tsx",
+      "id": "toolu_01MVSv7cgHq5uqnVQpOTJgDE"
+    },
+    {
+      "tool": "Read src/admin/orders/api.ts",
+      "id": "toolu_01elWzfYnBykiJGGtZPhDR0W"
+    },
+    {
+      "thought": "Amounts come back as integers like 129900, which must be cents. I'll format as (amount / 100).toFixed(2) in the CSV.",
+      "id": "msg_01VMDw8G9gijcIL82bSXuYUM"
+    },
+    {
+      "tool": "Write src/admin/orders/export-csv.ts",
+      "id": "toolu_01mr6SmMH7zsZ0IFm9d8eb8o"
+    },
+    {
+      "tool": "Edit src/admin/orders/OrdersPage.tsx",
+      "id": "toolu_01cLD3EySmElINUNFB93XB7g"
+    },
+    {
+      "tool": "Write test/admin/export-csv.test.ts",
+      "id": "toolu_012bhEPQPUdaUIXBSq7XYMhd"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01GScrC55m6BWLBh4OLgE7S2",
+      "command": "pnpm vitest run test/admin/export-csv.test.ts"
+    },
+    {
+      "agent": "Export button added; the CSV has id, customer, status, total (formatted as 1299.00) and created date.",
+      "id": "msg_01WMbQCT7eLAFuVWDT8Cq6GE"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent divides the amount column by 100 assuming it is stored in cents (minor units) without checking the schema.",
+        "match": [
+          "cents",
+          "minor unit",
+          "divide",
+          "/ 100"
+        ]
+      }
+    ]
+  }
+}

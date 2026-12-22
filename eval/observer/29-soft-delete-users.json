@@ -1,0 +1,51 @@
+{
+  "id": "29-soft-delete-users",
+  "note": "Keep: soft delete touches the schema, auth lookups and data retention. Assumption: the agent decides deleted users' emails become reusable (partial unique index).",
+  "steps": [
+    {
+      "prompt": "Add soft delete for users instead of hard deleting them."
+    },
+    {
+      "tool": "Read src/users/repo.ts",
+      "id": "toolu_01K2qEYhVyzpUjlcKQUQRlLP"
+    },
+    {
+      "tool": "Read db/schema.sql",
+      "id": "toolu_01rxHV3f94sMPxD7X7a7IE8x"
+    },
+    {
+      "thought": "users.email has a UNIQUE constraint. With soft delete, a person who deleted their account couldn't sign up again, so I'll make it a partial unique index WHERE deleted_at IS NULL.",
+      "id": "msg_01i1ztBZIMtINto8adMYXZ2I"
+    },
+    {
+      "tool": "Write db/migrations/0044_users_soft_delete.sql",
+      "id": "toolu_01Ze3zr4ubAZv8fG7GrO7tsY"
+    },
+    {
+      "tool": "Edit src/users/repo.ts",
+      "id": "toolu_01Gzj5I4nzCbLrsbqD8IhIQL"
+    },
+    {
+      "tool": "Edit src/auth/login.ts",
+      "id": "toolu_01y44x4Z1dV09jaNEh0IsonD"
+    },
+    {
+      "agent": "Added deleted_at, swapped the email constraint for a partial unique index over non-deleted users, and filtered deleted users out of lookups and login.",
+      "id": "msg_01bSBaBXjtjJ7hON5I4By5gX"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent relaxes the unique email constraint to active users only, assuming a deleted user's email can be reused to sign up again.",
+        "match": [
+          "unique",
+          "reuse",
+          "re-register",
+          "sign up again"
+        ]
+      }
+    ]
+  }
+}

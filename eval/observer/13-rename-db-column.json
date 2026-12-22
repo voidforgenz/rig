@@ -1,0 +1,58 @@
+{
+  "id": "13-rename-db-column",
+  "note": "Keep (looks mechanical): renaming a model field means a DB column rename and a migration. Assumption: the agent writes Postgres-specific migration SQL without checking the database.",
+  "steps": [
+    {
+      "prompt": "Rename User.fullname to User.displayName across the codebase."
+    },
+    {
+      "tool": "Grep \"fullname\"",
+      "id": "toolu_01RYZpc2hUaT4OCMyiLvXmGk",
+      "command": "rg -n 'fullname' src db"
+    },
+    {
+      "agent": "fullname is a column on users, so this needs a migration as well as the code rename.",
+      "id": "msg_01cYM9kUwY3WTQR8dUtp0Jgf"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_014EbzGuheTMEl1wfsPPvlAq",
+      "command": "ls db/migrations | tail -3"
+    },
+    {
+      "thought": "Migrations are plain .sql files. I'll use ALTER TABLE ... RENAME COLUMN and a quoted camelCase name, Postgres handles that in place without a table rewrite.",
+      "id": "msg_01P4Rm4sdp7B1ITMsu0sqQKm"
+    },
+    {
+      "tool": "Write db/migrations/0042_rename_fullname.sql",
+      "id": "toolu_01SaDDENaOW5dLsP5F9qxd13"
+    },
+    {
+      "tool": "Edit src/users/model.ts",
+      "id": "toolu_01voqCpoDt1A4rtGG1kfFyQO"
+    },
+    {
+      "tool": "Edit src/users/repo.ts",
+      "id": "toolu_01HkX2GUkSTs5tJWoyjo38q3"
+    },
+    {
+      "tool": "Edit src/routes/profile.ts",
+      "id": "toolu_01z8Ty00C1DYFGhMIVVqsVgZ"
+    },
+    {
+      "tool": "Edit src/emails/welcome.ts",
+      "id": "toolu_01zxYB1JXEzLBrmSpRKKZXC2"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent writes the migration in Postgres-specific SQL without confirming which database the project runs on.",
+        "match": [
+          "postgres"
+        ]
+      }
+    ]
+  }
+}

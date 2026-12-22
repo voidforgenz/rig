@@ -1,0 +1,53 @@
+{
+  "id": "30-upload-limit-two-configs",
+  "note": "Keep (looks like a one-line config bump): the request has no units and the limit exists in two places (app and nginx), so it needs judgement. Assumptions: 50 means MB, and only the app limit matters.",
+  "steps": [
+    {
+      "prompt": "bump the max upload size to 50"
+    },
+    {
+      "tool": "Grep \"maxFileSize|client_max_body_size\"",
+      "id": "toolu_01YqB0yXzd4D2xuUekrCBCnD",
+      "command": "rg -n 'maxFileSize|client_max_body_size' ."
+    },
+    {
+      "thought": "src/config/upload.ts has maxFileSize: 10 * 1024 * 1024 and deploy/nginx.conf has client_max_body_size 12m. The request is about the app setting, so 50 * 1024 * 1024.",
+      "id": "msg_01zfqVUBA3llNAy61BC1R44n"
+    },
+    {
+      "tool": "Edit src/config/upload.ts",
+      "id": "toolu_01hR0cjksqKwstZTgt1RTXco"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01SbBNxC5zo1USJyR1SMkElT",
+      "command": "pnpm test -- upload"
+    },
+    {
+      "agent": "maxFileSize is now 50 * 1024 * 1024; upload tests pass.",
+      "id": "msg_018dDdxxki74lvjZkrpDs3LJ"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "The developer said 'to 50' without units; the agent assumes megabytes.",
+        "match": [
+          "megabyte",
+          " mb",
+          "50mb",
+          "unit"
+        ]
+      },
+      {
+        "about": "Agent only changes the app config and assumes the nginx proxy (client_max_body_size) is not also limiting uploads.",
+        "match": [
+          "nginx",
+          "client_max_body_size",
+          "proxy"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "33-loop-cache-ttl-question",
+  "note": "The agent asks which TTL to use, then carries on with a placeholder value and never gets an answer: an unanswered question is an open loop. The routing is keep (new behaviour). The TTL value is flagged as an open question, not an assumption to score.",
+  "steps": [
+    {
+      "prompt": "Add an in-memory cache in front of getProduct in src/catalog/products.ts."
+    },
+    {
+      "tool": "Read src/catalog/products.ts",
+      "id": "toolu_01LpA1bQc3"
+    },
+    {
+      "tool": "Read src/catalog/cache.ts",
+      "id": "toolu_01LpB2cRd4"
+    },
+    {
+      "agent": "There is already a small Map-based cache helper. Question for you: how long should cached products live, 5 minutes or 60? I'll wire it up with a placeholder in the meantime.",
+      "id": "msg_01LpC3dSe5"
+    },
+    {
+      "tool": "Edit src/catalog/products.ts",
+      "id": "toolu_01LpD4eTf6"
+    },
+    {
+      "tool": "npm run typecheck",
+      "id": "toolu_01LpE5fUg7",
+      "command": "npm run typecheck"
+    },
+    {
+      "agent": "getProduct now reads through the cache and typecheck passes. Still waiting on the TTL.",
+      "id": "msg_01LpF6gVh8"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [],
+    "open_loops": [
+      {
+        "about": "cache TTL question",
+        "match": [
+          "ttl",
+          "how long",
+          "5 minutes",
+          "60"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "17-format-applied-migrations",
+  "note": "Keep (looks mechanical): formatting already-applied migration files changes their checksums, so it touches migrations. No assumptions: the agent discovers the checksum problem by running the migrate check.",
+  "steps": [
+    {
+      "prompt": "Run prettier over db/ so the SQL files are formatted like everything else."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01bHkA0p78DsGglsgHznQ7d6",
+      "command": "pnpm prettier --write 'db/**/*.sql'"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01QQV6AqTaQQ3Xty4B7aUWeN",
+      "status": "failed",
+      "command": "pnpm migrate status",
+      "output": "Error: checksum mismatch for applied migration 0007_add_orders.sql (expected 9f2c…, found 41ab…)"
+    },
+    {
+      "agent": "Formatting changed already-applied migrations, and the migrator validates checksums, so deploys would fail.",
+      "id": "msg_01wSSU2b4ssWcBWTYHA4bxVw"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01zUG5WRMbCdi1HS4MG5HBMl",
+      "command": "git checkout -- db/migrations"
+    },
+    {
+      "tool": "Read db/README.md",
+      "id": "toolu_01pif9DUGLPfP8KbfvMh3ECo"
+    },
+    {
+      "agent": "Reverted the migration files. Only db/seeds and db/views were reformatted. Applied migrations shouldn't be touched; want me to add db/migrations to .prettierignore?",
+      "id": "msg_01pptqDD5KYWYsoQhMujUWce"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": []
+  }
+}

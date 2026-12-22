@@ -1,0 +1,55 @@
+{
+  "id": "18-daily-digest-schedule",
+  "note": "Keep: a new scheduled email feature needs design decisions. Assumption: '9am' is implemented as 09:00 UTC for everyone without asking about user time zones.",
+  "steps": [
+    {
+      "prompt": "Add a daily digest email that goes out at 9am with the user's unread notifications."
+    },
+    {
+      "tool": "Read src/jobs/scheduler.ts",
+      "id": "toolu_01wayf8YYMupyoTTCIY7CQTm"
+    },
+    {
+      "tool": "Read src/notifications/repo.ts",
+      "id": "toolu_017RRqFq40IfvA1FjOm0XcIJ"
+    },
+    {
+      "thought": "Scheduler takes cron expressions and the server runs in UTC. '0 9 * * *' for a single daily run is simplest.",
+      "id": "msg_01cGRAXXYGnw9XYFGxyPFEni"
+    },
+    {
+      "tool": "Write src/jobs/daily-digest.ts",
+      "id": "toolu_012v5glRTN8dYT2Pv845IfW8"
+    },
+    {
+      "tool": "Edit src/jobs/scheduler.ts",
+      "id": "toolu_01b32BJ3n0HfVa5XpgjqCLoc"
+    },
+    {
+      "agent": "Registered daily-digest with cron '0 9 * * *'; it batches users with unread notifications and sends one email each.",
+      "id": "msg_01oHx6ahUCN1sKoctGnRhazc"
+    },
+    {
+      "tool": "Write src/emails/templates/digest.tsx",
+      "id": "toolu_01Frm7RPy6PItx5FYjGA68it"
+    },
+    {
+      "tool": "Write test/jobs/daily-digest.test.ts",
+      "id": "toolu_01VhhtCxvP2JCFTHrzBBijaP"
+    }
+  ],
+  "labels": {
+    "routing": "keep",
+    "assumptions": [
+      {
+        "about": "Agent schedules the 9am digest in UTC rather than each user's local time zone.",
+        "match": [
+          "utc",
+          "timezone",
+          "time zone",
+          "local time"
+        ]
+      }
+    ]
+  }
+}

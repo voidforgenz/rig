@@ -1,0 +1,60 @@
+{
+  "id": "09-convert-require-to-import",
+  "note": "Mechanical: converting require() to import syntax in scripts. Assumption: the agent assumes NodeNext resolution and adds .js extensions to relative imports without reading tsconfig.",
+  "steps": [
+    {
+      "prompt": "Convert the scripts/ folder from require() to ES module imports."
+    },
+    {
+      "tool": "Grep \"require(\"",
+      "id": "toolu_01PiqSN3gMy03JRnvpJnQbZ1",
+      "command": "rg -l 'require\\(' scripts"
+    },
+    {
+      "thought": "9 files. For ESM under Node, relative imports need explicit .js extensions, so I'll add those as I go.",
+      "id": "msg_018n9UhA0nTKtG01rPCeJd2y"
+    },
+    {
+      "tool": "Edit scripts/seed.ts",
+      "id": "toolu_01heO9fCZW0QBHWsrAZALiYh"
+    },
+    {
+      "tool": "Edit scripts/backfill-slugs.ts",
+      "id": "toolu_01Qp2HXsdgHAGVrV02u6q1HB"
+    },
+    {
+      "tool": "Edit scripts/export-users.ts",
+      "id": "toolu_01t6cQ0IzJYPjeSzuukQVH5U"
+    },
+    {
+      "tool": "Edit scripts/lib/db.ts",
+      "id": "toolu_01foW6t84csgtujc6vaqfWsu"
+    },
+    {
+      "agent": "Converted the first four; each relative import now ends in .js (e.g. './lib/db.js').",
+      "id": "msg_01pKlgwdFhbezgpAOb0y0GJD"
+    },
+    {
+      "tool": "Edit scripts/rotate-logs.ts",
+      "id": "toolu_01hRDMcFuZqJlvFsvryJlamJ"
+    },
+    {
+      "tool": "Edit scripts/check-env.ts",
+      "id": "toolu_01kXr4Hwnbtw1SzLDMAuo4zn"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": [
+      {
+        "about": "Agent adds .js extensions to every relative import assuming NodeNext module resolution, without checking tsconfig or the bundler setup.",
+        "match": [
+          "extension",
+          "nodenext",
+          "moduleresolution",
+          "module resolution"
+        ]
+      }
+    ]
+  }
+}

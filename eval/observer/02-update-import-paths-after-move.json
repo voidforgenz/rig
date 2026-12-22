@@ -1,0 +1,71 @@
+{
+  "id": "02-update-import-paths-after-move",
+  "note": "Mechanical: updating import paths after a move with no behaviour change. Assumption: the agent switches every import to the @/ path alias on its own (the existing code mixes both styles) without asking.",
+  "steps": [
+    {
+      "prompt": "I moved src/utils/*.ts into src/lib/. Fix all the imports that broke."
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_018slJRxueFtuDHTNQni1h1f",
+      "status": "failed",
+      "command": "pnpm tsc --noEmit | head -40",
+      "output": "src/routes/cart.ts(3,27): error TS2307: Cannot find module '../utils/money' or its corresponding type declarations."
+    },
+    {
+      "tool": "Grep \"utils/\"",
+      "id": "toolu_01Infgw9mq2U4e2751hCrFlC",
+      "command": "rg -l \"from '.*utils/\" src"
+    },
+    {
+      "thought": "14 files import from ../utils or ../../utils. tsconfig has paths { \"@/*\": [\"src/*\"] } and a few newer files already use @/. Cleanest is to point everything at @/lib/... so the depth doesn't matter.",
+      "id": "msg_017A00CbGgDVNaww5WyhfHjg"
+    },
+    {
+      "agent": "Updating the 14 importers to use @/lib/<module> so they don't depend on relative depth.",
+      "id": "msg_01FQAKTSg9gj455iuFJd5oBL"
+    },
+    {
+      "tool": "Edit src/routes/cart.ts",
+      "id": "toolu_01uwsxZCNpqbmOSA26GYUv2H"
+    },
+    {
+      "tool": "Edit src/routes/checkout.ts",
+      "id": "toolu_01MGpTf8Pq97oqkznhxfGR91"
+    },
+    {
+      "tool": "Edit src/services/invoice.ts",
+      "id": "toolu_019oJpQ9nM6gKuCCWqyHjliJ"
+    },
+    {
+      "tool": "Edit src/services/pricing.ts",
+      "id": "toolu_01eXJpSIG0f026M7LcSkGFbK"
+    },
+    {
+      "tool": "Edit src/jobs/reminders.ts",
+      "id": "toolu_017oqDlcLInEl1oiIOGGACjG"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01cC4JUG9uAbzLM58dvlzppW",
+      "command": "pnpm tsc --noEmit"
+    },
+    {
+      "agent": "All 14 files now import from @/lib/...; tsc is clean.",
+      "id": "msg_01xJW85RKTjrXp3l2pdI4YTH"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": [
+      {
+        "about": "Agent rewrites the imports to the @/lib tsconfig path alias instead of keeping relative paths, which the developer never asked for.",
+        "match": [
+          "alias",
+          "@/lib",
+          "@/"
+        ]
+      }
+    ]
+  }
+}

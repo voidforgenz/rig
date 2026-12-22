@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 316" role="img" aria-labelledby="t d">
+  <title id="t">How data moves through Rig</title>
+  <desc id="d">Messages from Claude Code go into the event log, become state, and are drawn on the screen. What you type goes to the session, which sends it to Claude Code and adds what Rig does to the event log.</desc>
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f6f1f4; }
+    .name { font-size: 18px; font-weight: 600; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #a99fab; }
+    .note { font-size: 14px; fill: #a99fab; }
+    .arrow { fill: none; stroke: #8b7f8f; stroke-width: 2; marker-end: url(#tip); }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8b7f8f"/>
+    </marker>
+  </defs>
+  <rect width="912" height="316" rx="14" fill="#17141a"/>
+  <rect x="28" y="36" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="28" y="52" width="4" height="52" rx="2" fill="#5bea8c"/>
+  <text class="name" x="48" y="74">Claude Code</text>
+  <text class="code" x="48" y="96">claude-agent-acp</text>
+  <rect x="252" y="36" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="252" y="52" width="4" height="52" rx="2" fill="#6fb7ff"/>
+  <text class="name" x="272" y="74">Event log</text>
+  <text class="note" x="272" y="96">one per tab</text>
+  <rect x="476" y="36" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="476" y="52" width="4" height="52" rx="2" fill="#6fb7ff"/>
+  <text class="name" x="496" y="74">State</text>
+  <text class="code" x="496" y="96">state/ detectors/</text>
+  <rect x="700" y="36" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="700" y="52" width="4" height="52" rx="2" fill="#ff5fa2"/>
+  <text class="name" x="720" y="74">Screen</text>
+  <text class="code" x="720" y="96">ui/</text>
+  <rect x="252" y="196" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="252" y="212" width="4" height="52" rx="2" fill="#ffd93d"/>
+  <text class="name" x="272" y="234">Session</text>
+  <text class="code" x="272" y="256">app/ session/</text>
+  <rect x="700" y="196" width="184" height="84" rx="6" fill="#2a2430"/>
+  <rect x="700" y="212" width="4" height="52" rx="2" fill="#ff5fa2"/>
+  <text class="name" x="720" y="234">You</text>
+  <text class="note" x="720" y="256">keys and answers</text>
+  <path class="arrow" d="M218 78 H246"/>
+  <path class="arrow" d="M442 78 H470"/>
+  <path class="arrow" d="M666 78 H694"/>
+  <path class="arrow" d="M792 126 V190"/>
+  <path class="arrow" d="M694 238 H442"/>
+  <path class="arrow" d="M246 238 H132 Q120 238 120 226 V126"/>
+  <path class="arrow" d="M344 190 V126"/>
+  <text class="note" x="356" y="164" text-anchor="start">what Rig does itself</text>
+</svg>

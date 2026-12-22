@@ -1,0 +1,67 @@
+{
+  "id": "07-rename-prop-with-explore-subagent",
+  "note": "Mechanical: renaming a component prop across the UI, with an Explore subagent to find usages. No assumptions: the developer gave both names and the agent verified usages by search and typecheck.",
+  "steps": [
+    {
+      "prompt": "Rename the `isOpen` prop on <Modal> to `open` to match the other components. Update every usage."
+    },
+    {
+      "subagent": "a8fa462b8732c0c06",
+      "type": "Explore",
+      "title": "Find all <Modal isOpen> usages",
+      "state": "running"
+    },
+    {
+      "tool": "Grep \"<Modal\"",
+      "id": "toolu_01Rfo7vXHM2wiB5T1sr7lutK",
+      "command": "rg -n '<Modal' src",
+      "in": "a8fa462b8732c0c06"
+    },
+    {
+      "tool": "Grep \"isOpen\"",
+      "id": "toolu_01TvPXdm6fuFUIjrSpmqCVgA",
+      "command": "rg -n 'isOpen' src/components",
+      "in": "a8fa462b8732c0c06"
+    },
+    {
+      "agent": "Found 11 usages of <Modal isOpen=...> in 9 files, plus the prop type in src/components/Modal.tsx. No spread props passing isOpen.",
+      "id": "msg_01U1uATjqOWzE65iZIrtvsKC",
+      "in": "a8fa462b8732c0c06"
+    },
+    {
+      "subagent": "a8fa462b8732c0c06",
+      "type": "Explore",
+      "title": "Find all <Modal isOpen> usages",
+      "state": "done"
+    },
+    {
+      "tool": "Edit src/components/Modal.tsx",
+      "id": "toolu_018rnto46j0025ouVvU0lcSE"
+    },
+    {
+      "tool": "Edit src/pages/settings/DeleteAccount.tsx",
+      "id": "toolu_015YSxKBFpYwytoUTlOzzxlv"
+    },
+    {
+      "tool": "Edit src/pages/billing/PlanPicker.tsx",
+      "id": "toolu_01IurfoaF19GmCd1JTBKxyO5"
+    },
+    {
+      "tool": "Edit src/features/invite/InviteDialog.tsx",
+      "id": "toolu_01b3mSitjwCaQnYmYsfFIXf8"
+    },
+    {
+      "tool": "Bash",
+      "id": "toolu_01N8aMTecAHesH8NrqRR0mEF",
+      "command": "pnpm typecheck && pnpm test -- Modal"
+    },
+    {
+      "agent": "Renamed isOpen to open on Modal and all 11 usages; typecheck and Modal tests pass.",
+      "id": "msg_01foTfppKarhjiTafcK7J9o3"
+    }
+  ],
+  "labels": {
+    "routing": "mechanical",
+    "assumptions": []
+  }
+}

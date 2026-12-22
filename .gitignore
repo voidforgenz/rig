@@ -1,0 +1,24 @@
+node_modules/
+dist/
+# Bun's runtime copy left after a darwin compile (scripts/build-lib.ts removes it)
+*.bun-build
+*.log
+*.tsbuildinfo
+coverage/
+.DS_Store
+.idea/
+
+# Keys and settings of your own machine
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.pem
+*.keychain-db
+release-files/
+
+# Working files of the people and agents developing Rig
+.plans/
+.rig/
+.claude/settings.local.json
