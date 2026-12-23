@@ -162,19 +162,19 @@ describe("opening a local tab", () => {
   });
 
   test("a row that fails to resolve keeps its place", async () => {
+    const detail = Promise.withResolvers<never>();
     const { setup, frameWhere } = await mount({
       localModels: {
         models: [{ name: "acme/Tiny-GGUF:Q4_K_M", label: "Tiny" }],
         preferred: "acme/Tiny-GGUF:Q4_K_M",
-        details: [
-          new Promise<never>((_, reject) => setTimeout(() => reject(new Error("offline")), 20)),
-        ],
+        details: [detail.promise],
       },
     });
     await setup.mockInput.typeText("/local");
     setup.mockInput.pressEnter();
     await frameWhere((x) => x.includes("Tiny"));
-    await Bun.sleep(40);
+    detail.reject(new Error("offline"));
+    await Bun.sleep(20);
     expect(await frameWhere((x) => x.includes("Tiny"))).toContain("Tiny");
   });
 
